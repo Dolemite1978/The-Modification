@@ -4228,6 +4228,19 @@ beginState: s32'DZY_SHINE_MASTER'
       endIf: 
     endUpon: 
     storeValue: Mem(PlayerVal0), Val(0)
+    upon: (WALL_BREAK)
+      clearRegisteredUponCode: (WALL_BREAK)
+      requestDestroy: (SELF)
+      storeValue: Mem(PlayerVal0), Val(1)
+      homingClear: 
+      haltMomentum: 1
+      if: Mem(CmnCharaReg5)
+        checkCurrentStateName: (PLAYER), s32'DustFinish'
+        ifNot: Mem(Tmp)
+          deactivateCurrentObject: 
+        endIf: 
+      endIf: 
+    endUpon: 
     upon: (ON_DESTROY)
       gotoLabelRequests: s32'koware'
     endUpon: 
@@ -4262,7 +4275,16 @@ beginState: s32'DZY_SHINE_MASTER'
   sprite: s32'null', 180
   deactivateObjectByName: s32'DZY_SHINE_COUNT_LOOP_eff'
   createObject: s32'DZY_SHINE_START_eff', (PLAYER)
+  sprite: s32'null', 50
+  exPointFResetObject: (PLAYER), (PLAYER), 0, 0
+  createObject: s32'DZY_SHINE_START_eff_doom', (EX_POINT_F)
+  exPointFResetObject: (PLAYER), (PLAYER), 0, 0
+  createObject: s32'DZY_SHINE_DAMAGE_eff_doom', (EX_POINT_F)
+  exPointFResetObject: (PLAYER), (PLAYER), 0, 0
+  createObject: s32'DZY_SHINE_DAMAGE_obj', (EX_POINT_F)
+  stackObjectEx: (PLAYER), (STACK2), 23, (PREVIOUS)
   sprite: s32'null', 2147483647
+  createObject: s32'DZY_SHINE_DAMAGE_eff', (PLAYER)
   endLabel: 
   beginLabel: s32'koware'
   sprite: s32'null', 120

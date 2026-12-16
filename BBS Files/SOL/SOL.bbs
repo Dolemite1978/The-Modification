@@ -934,7 +934,7 @@ beginSubroutine: s32'RoundInit'
   damageWeight: 100
   forwardWalkTension: 4
   forwardJumpTension: 3
-  forwardDashTension: 10
+  forwardDashTension: 9
   airFDashTension: 4
   pushboxWidthStand: 110000
   pushboxHeightStand: 300000
@@ -6251,7 +6251,7 @@ beginState: s32'GunFlame'
     callSubroutine: s32'cmn_wildassault_Inertia'
   endUpon: 
   sprite: s32'sol400_00', 1
-  callSubroutineWithArgs: s32'cmnAddTensionGG', Val(3), Val(0), Val(0), Val(0)
+  callSubroutineWithArgs: s32'cmnAddTensionGG', Val(8), Val(0), Val(0), Val(0)
   zLine: (FAR_DISTANCE), 5
   inertiaPercent: 150
   sprite: s32'sol400_01', 2
@@ -6600,7 +6600,7 @@ beginState: s32'VolcanicViperLandHS'
     callSubroutine: s32'cmn_wildassault_Inertia'
   endUpon: 
   sprite: s32'sol408_00', 3
-  callSubroutineWithArgs: s32'cmnAddTensionGG', Val(1), Val(0), Val(0), Val(0)
+  callSubroutineWithArgs: s32'cmnAddTensionGG', Val(3), Val(0), Val(0), Val(0)
   sprite: s32'sol408_00', 3
   spriteBlend: s32'sol408_01', 0, 700
   sprite: s32'sol408_00', 3
@@ -6791,7 +6791,7 @@ beginState: s32'VolcanicViperAirHS'
   createObject: s32'Step_mahojin', (PLAYER)
   physicsYImpulse: Val(0)
   physicsXImpulse: Val(0)
-  callSubroutineWithArgs: s32'cmnAddTensionGG', Val(1), Val(0), Val(0), Val(0)
+  callSubroutineWithArgs: s32'cmnAddTensionGG', Val(3), Val(0), Val(0), Val(0)
   sprite: s32'sol408_00', 3
   spriteBlend: s32'sol408_01', 0, 700
   sprite: s32'sol408_00', 3
@@ -6961,7 +6961,7 @@ beginState: s32'BanditRevolver_Land'
     endIf: 
   endUpon: 
   sprite: s32'sol402_00', 1
-  callSubroutineWithArgs: s32'cmnAddTensionGG', Val(2), Val(0), Val(0), Val(0)
+  callSubroutineWithArgs: s32'cmnAddTensionGG', Val(3), Val(0), Val(0), Val(0)
   sprite: s32'sol402_01', 1
   sprite: s32'sol402_02', 2
   voiceLine: s16'vxxx205'
@@ -7144,7 +7144,7 @@ beginState: s32'BanditRevolver_Air'
   haltMomentum: 1
   physicsXImpulse: Val(5000)
   physicsYImpulse: Val(5000)
-  callSubroutineWithArgs: s32'cmnAddTensionGG', Val(2), Val(0), Val(0), Val(0)
+  callSubroutineWithArgs: s32'cmnAddTensionGG', Val(3), Val(0), Val(0), Val(0)
   sprite: s32'sol403_01', 3
   voiceLine: s16'vxxx205'
   characterSfx: s32'SE_BTL_SOL_09'
@@ -7327,7 +7327,7 @@ beginState: s32'BanditBringer_Land'
     callSubroutine: s32'cmn_wildassault_Inertia'
   endUpon: 
   sprite: s32'sol404_00', 3
-  callSubroutineWithArgs: s32'cmnAddTensionGG', Val(2), Val(0), Val(0), Val(0)
+  callSubroutineWithArgs: s32'cmnAddTensionGG', Val(3), Val(0), Val(0), Val(0)
   sprite: s32'sol404_01', 3
   voiceLine: s16'vxxx207'
   sprite: s32'sol404_02', 2
@@ -7432,7 +7432,7 @@ beginState: s32'BanditBringer_Air'
     callSubroutine: s32'cmn_wildassault_Inertia'
   endUpon: 
   sprite: s32'sol404_04', 4
-  callSubroutineWithArgs: s32'cmnAddTensionGG', Val(2), Val(0), Val(0), Val(0)
+  callSubroutineWithArgs: s32'cmnAddTensionGG', Val(3), Val(0), Val(0), Val(0)
   velocityXPercent: 70
   velocityXPercentEachFrame: 95
   velocityYPercent: 30
@@ -7498,7 +7498,7 @@ beginState: s32'WildThrow'
     callSubroutine: s32'cmn_wildassault_Inertia'
   endUpon: 
   sprite: s32'sol406_00', 5
-  callSubroutineWithArgs: s32'cmnAddTensionGG', Val(4), Val(0), Val(0), Val(0)
+  callSubroutineWithArgs: s32'cmnAddTensionGG', Val(8), Val(0), Val(0), Val(0)
   sprite: s32'sol406_00', 4
   grabOrRelease: 
   sprite: s32'sol406_01', 2
@@ -7972,7 +7972,7 @@ beginState: s32'NewSidewinder'
     finishCameraRequest: s32'cmn_FinishCamera_Pattern_ex'
   endUpon: 
   sprite: s32'sol416_00', 2
-  callSubroutineWithArgs: s32'cmnAddTensionGG', Val(2), Val(0), Val(0), Val(0)
+  callSubroutineWithArgs: s32'cmnAddTensionGG', Val(3), Val(0), Val(0), Val(0)
   physicsXImpulse: Val(10000)
   physicsYImpulse: Val(20000)
   setGravity: 1200

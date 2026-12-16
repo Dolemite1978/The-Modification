@@ -4774,7 +4774,7 @@ beginState: s32'NmlAtk5A'
   upon: (IMMEDIATE)
     callSubroutine: s32'cmn_AtkLv0'
     callSubroutine: s32'cmn_countertype'
-    damage: Val(16)
+    damage: Val(20)
     atkAngle: 0
     easyClash: 1
     storeValue: Mem(CmnCharaReg11), Val(100000000)
@@ -4829,7 +4829,7 @@ beginState: s32'NmlAtk6A'
   upon: (IMMEDIATE)
     callSubroutine: s32'cmn_AtkLv2'
     callSubroutine: s32'cmn_countertype_middle'
-    damage: Val(23)
+    damage: Val(30)
     atkAngle: 60
     storeValue: Mem(CmnCharaReg11), Val(10000000)
     storeValue: Mem(CmnCharaReg12), Val(0)
@@ -4875,7 +4875,7 @@ beginState: s32'NmlAtk2A'
   upon: (IMMEDIATE)
     callSubroutine: s32'cmn_AtkLv0'
     callSubroutine: s32'cmn_countertype'
-    damage: Val(14)
+    damage: Val(18)
     atkAngle: 0
     easyClash: 1
     storeValue: Mem(CmnCharaReg11), Val(100000000)
@@ -4931,7 +4931,7 @@ beginState: s32'NmlAtk5B'
   upon: (IMMEDIATE)
     callSubroutine: s32'cmn_AtkLv1'
     callSubroutine: s32'cmn_countertype_K'
-    damage: Val(20)
+    damage: Val(25)
     atkAngle: 0
     storeValue: Mem(CmnCharaReg11), Val(100000000)
     storeValue: Mem(CmnCharaReg12), Val(0)
@@ -4985,7 +4985,7 @@ beginState: s32'NmlAtk6B'
   upon: (IMMEDIATE)
     callSubroutine: s32'cmn_AtkLv3'
     callSubroutine: s32'cmn_countertype_middle'
-    damage: Val(24)
+    damage: Val(36)
     atkAngle: 70
     pushbackX: 70
     attackFrontDirection: (SELF)
@@ -5047,7 +5047,7 @@ beginState: s32'NmlAtk2B'
   upon: (IMMEDIATE)
     callSubroutine: s32'cmn_AtkLv1'
     callSubroutine: s32'cmn_countertype_K'
-    damage: Val(16)
+    damage: Val(22)
     guardType: (LOW)
     atkAngle: 0
     callSubroutine: s32'cmn_2B_hitback'
@@ -5097,7 +5097,7 @@ beginState: s32'NmlAtk5CNear'
     callSubroutine: s32'cmn_AtkLv3'
     callSubroutine: s32'cmn_countertype_middle_slash'
     hitEffectSlash: 1
-    damage: Val(32)
+    damage: Val(36)
     atkAngle: 90
     storeValue: Mem(CmnCharaReg11), Val(0)
     storeValue: Mem(CmnCharaReg12), Val(0)
@@ -5163,7 +5163,7 @@ beginState: s32'NmlAtk5CFar'
     callSubroutine: s32'cmn_AtkLv2'
     callSubroutine: s32'cmn_countertype_middle_slash'
     hitEffectSlash: 1
-    damage: Val(24)
+    damage: Val(30)
     atkAngle: 0
     storeValue: Mem(CmnCharaReg11), Val(100000000)
     storeValue: Mem(CmnCharaReg12), Val(0)
@@ -5222,7 +5222,7 @@ beginState: s32'NmlAtk2C'
     callSubroutine: s32'cmn_AtkLv2'
     callSubroutine: s32'cmn_countertype_middle_slash'
     hitEffectSlash: 1
-    damage: Val(24)
+    damage: Val(30)
     atkAngle: 0
     storeValue: Mem(CmnCharaReg11), Val(100000000)
     storeValue: Mem(CmnCharaReg12), Val(0)
@@ -5275,7 +5275,7 @@ beginState: s32'NmlAtk5D'
     callSubroutine: s32'cmn_AtkLv4'
     callSubroutine: s32'cmn_countertype_high_slash'
     hitEffectSlash: 1
-    damage: Val(37)
+    damage: Val(40)
     checkMoveFlag: (ENEMY_CROUCH)
     if: Mem(Tmp)
       hitstunAmount: 22
@@ -5409,8 +5409,9 @@ beginState: s32'NmlAtk6D'
   createObject: s32'213_after', (PLAYER)
   sprite: s32'jhn213_16', 3
   sprite: s32'jhn213_17', 3
-  sprite: s32'jhn213_18', 6
-  sprite: s32'jhn213_19', 6
+  sprite: s32'jhn213_18', 3
+  sprite: s32'jhn213_19', 3
+  callSubroutine: s32'cmnNandemoCancel'
 endState: 
 
 beginState: s32'NmlAtk2D'
@@ -6044,7 +6045,7 @@ beginState: s32'NmlAtkAir5A'
   upon: (IMMEDIATE)
     callSubroutineWithArgs: s32'cmn_AtkLv0', Val(0), Val(0), Val(0), Val(1)
     callSubroutine: s32'cmn_countertype'
-    damage: Val(14)
+    damage: Val(21)
     atkAngle: -20
     easyClash: 1
     storeValue: Mem(CmnCharaReg11), Val(1000000000)
@@ -6089,7 +6090,7 @@ beginState: s32'NmlAtkAir5B'
   upon: (IMMEDIATE)
     callSubroutineWithArgs: s32'cmn_AtkLv1', Val(0), Val(0), Val(0), Val(1)
     callSubroutine: s32'cmn_countertype'
-    damage: Val(18)
+    damage: Val(20)
     atkAngle: -55
     storeValue: Mem(CmnCharaReg11), Val(1000000000)
     storeValue: Mem(CmnCharaReg12), Val(0)
@@ -6131,7 +6132,7 @@ beginState: s32'NmlAtkAir5C'
     callSubroutineWithArgs: s32'cmn_AtkLv2', Val(0), Val(0), Val(0), Val(1)
     callSubroutine: s32'cmn_countertype_middle_slash'
     hitEffectSlash: 1
-    damage: Val(24)
+    damage: Val(29)
     atkAngle: 0
     storeValue: Mem(CmnCharaReg11), Val(1000000000)
     storeValue: Mem(CmnCharaReg12), Val(0)
@@ -6352,30 +6353,9 @@ beginState: s32'ThrowExe'
     callSubroutine: s32'cmnthrow_Redroman'
     callSubroutine: s32'cmnNohosei'
     callSubroutine: s32'cmnAtkTemplNage_LandBase'
-    attackLevel: 4
-    damage: Val(65)
-    atkAngle: 75
-    attackHitPositionType: (EX_POINT_4), 200000, 100000
-    displayHitSparks: 1
-    callSubroutine: s32'cmn_fuwafuwafuwa'
-    groundHitEffect: (TAILSPIN_B)
-    airHitEffect: (TAILSPIN_B)
-    hitAirPushbackX: Val(8000)
-    hitAirPushbackXOverTime: Val(90), Val(10), Val(16)
-    hitAirPushbackY: Val(15000)
-    hitAirPushbackYOverTime: Val(90), Val(16), Val(22)
-    hitGravity: Val(500)
-    hitGravityOverTime: Val(130), Val(27), Val(37)
-    upon: (AFTER_FRAME_STEP_EX)
-      ifOperation: (IS_EQUAL), Mem(ActionTime), Val(66)
-        clearRegisteredUponCode: (AFTER_FRAME_STEP_EX)
-        addMoveForceDisableFlag: 1073741824
-        storeValue: Mem(CmnCharaReg31), Val(1)
-        whiffCancelOptionBufferTime: s32'RomanCancelAttack', 15
-      endIf: 
-    endUpon: 
   endUpon: 
   sprite: s32'keep', 1
+  storeValue: Mem(ActReg0), Val(0)
   spriteStopByLockWait: 1
   callSubroutine: s32'cmnAtkTemplNage__EnemyCell'
   sprite: s32'jhn310_00', 3
@@ -6399,12 +6379,113 @@ beginState: s32'ThrowExe'
   enemyGrabSprite: 34
   exPointFReset: (PLAYER), 130000, 349000
   setGripPosition: (EX_POINT_F), (NECK), 0
-  sprite: s32'jhn310_02', 50
+  sprite: s32'jhn310_02', 40
   enemyGrabSprite: 34
   exPointFReset: (PLAYER), 130000, 349000
   setGripPosition: (EX_POINT_F), (NECK), 0
   changeMouth: s32'jhnface_mouth_310'
   voiceLine: s16'vxxx106demo'
+  sprite: s32'keep', 10
+  checkInput: (INPUT_HOLD_D)
+  ifNot: Mem(Tmp)
+    storeValue: Mem(ActReg0), Val(1)
+  endIf: 
+  endLabel: 
+  gotoLabelIf: s32'standard', Mem(ActReg0)
+  beginLabel: s32'combothrow'
+  upon: (AFTER_FRAME_STEP_EX)
+    ifOperation: (IS_EQUAL), Mem(ActionTime), Val(12)
+      clearRegisteredUponCode: (AFTER_FRAME_STEP_EX)
+      addMoveForceDisableFlag: 1073741824
+      storeValue: Mem(CmnCharaReg31), Val(1)
+      whiffCancelOptionBufferTime: s32'RomanCancelAttack', 15
+    endIf: 
+  endUpon: 
+  sprite: s32'jhn400_00', 2
+  callSubroutineWithArgs: s32'cmn_ThrowRC_Position', Val(0), Val(0), Val(0), Val(0)
+  addNamerakaMoveX: -30000
+  dontAddComboCount: 1
+  damage: Val(0)
+  hitAirPushbackX: Val(7500)
+  hitGravity: Val(4000)
+  groundHitEffect: (AIR_LAUNCH)
+  airHitEffect: (AIR_LAUNCH)
+  callSubroutine: s32'cmnNohosei'
+  displayHitSparks: 1
+  grabOrRelease: 
+  sprite: s32'jhn400_01', 2
+  sprite: s32'jhn400_02', 3
+  sprite: s32'jhn403_00', 2
+  displayMesh: s32'Weapon_bakesmart', 1
+  displayMesh: s32'Pants_siwa', 1
+  callSubroutineWithArgs: s32'cmnAddTensionGG', Val(1), Val(0), Val(0), Val(0)
+  sendValuesToObject: 0, 2, 0, 0
+  createObjectWithArg: s32'JHN_mist_slash', (PLAYER)
+  sprite: s32'jhn403_01', 2
+  attackLevel: 3
+  hitEffectSlash: 1
+  damage: Val(40)
+  atkAngle: -30
+  prorationTandan: 1
+  forcedComboScaleCount: 25
+  noExtraGravity: 1
+  counterHitType: (NO_COUNTER)
+  riscConsume: 25
+  setForcedProration: 50
+  dontAddComboCount: 0
+  displayHitSparks: 0
+  hitStop: 5
+  hitRedRomanCancelTime: 7
+  if: Mem(ObjReg1)
+    hitSoftKnockdown: 1
+  endIf: 
+  else: 
+    hitSoftKnockdown: 0
+  endElse: 
+  groundHitEffect: (AIR_FACE_DOWN)
+  airHitEffect: (AIR_FACE_DOWN)
+  hitAirPushbackX: Val(5000)
+  hitAirPushbackY: Val(15000)
+  hitGravity: Val(1500)
+  wallBlowoffType: (BLOWOFF_DOWN)
+  storeValue: Mem(CmnCharaActReg0), Val(-400000)
+  storeValue: Mem(CmnCharaActReg1), Val(0)
+  storeValue: Mem(CmnCharaActReg2), Val(0)
+  naguriNaguru: 26
+  callSubroutine: s32'mistfiner_statistics'
+  hitCommonSfxAppend: s32'SE_BTL_CMN_Impact_Katana_L'
+  guardCommonSfxAppend: s32'SE_BTL_CMN_Impact_Katana_L'
+  callSubroutine: s32'cmn_wildassault_Inertia'
+  sprite: s32'jhn403_02', 1
+  hit: 
+  randomVoiceLineTwoOptions: s16'vxxx202', s16'vxxx700'
+  callSubroutineWithArgs: s32'cmn_screenshake', Val(3), Val(1), Val(0), Val(0)
+  characterSfx: s32'SE_BTL_JHN_02'
+  characterSfx: s32'SE_BTL_JHN_03'
+  createObject: s32'jhn403_sousai', (PLAYER)
+  sprite: s32'jhn403_03', 1
+  sprite: s32'jhn403_04', 4
+  attackOff: 
+  deactivateObjectByName: s32'jhn403_sousai'
+  sprite: s32'jhn403_05', 4
+  sprite: s32'jhn403_06', 5
+  sprite: s32'jhn403_07', 5
+  sprite: s32'jhn403_08', 5
+  haltMomentum: 1
+  sprite: s32'jhn403_09', 4
+  sprite: s32'jhn403_10', 1
+  sprite: s32'jhn403_11', 1
+  gotoLabel: s32'end'
+  endLabel: 
+  beginLabel: s32'standard'
+  upon: (AFTER_FRAME_STEP_EX)
+    ifOperation: (IS_EQUAL), Mem(ActionTime), Val(17)
+      clearRegisteredUponCode: (AFTER_FRAME_STEP_EX)
+      addMoveForceDisableFlag: 1073741824
+      storeValue: Mem(CmnCharaReg31), Val(1)
+      whiffCancelOptionBufferTime: s32'RomanCancelAttack', 15
+    endIf: 
+  endUpon: 
   sprite: s32'jhn310_03', 3
   sprite: s32'jhn310_04', 3
   sprite: s32'jhn310_05', 3
@@ -6417,6 +6498,20 @@ beginState: s32'ThrowExe'
   createObject: s32'310bake', (PLAYER)
   addNamerakaMoveX: 60000
   cmnSfx: s32'SE_BTL_CMN_Swing_Grap_Heavy_L'
+  attackLevel: 4
+  damage: Val(75)
+  atkAngle: 75
+  attackHitPositionType: (EX_POINT_4), 200000, 100000
+  displayHitSparks: 1
+  callSubroutine: s32'cmn_fuwafuwafuwa'
+  groundHitEffect: (TAILSPIN_B)
+  airHitEffect: (TAILSPIN_B)
+  hitAirPushbackX: Val(8000)
+  hitAirPushbackXOverTime: Val(90), Val(10), Val(16)
+  hitAirPushbackY: Val(15000)
+  hitAirPushbackYOverTime: Val(90), Val(16), Val(22)
+  hitGravity: Val(500)
+  hitGravityOverTime: Val(130), Val(27), Val(37)
   sprite: s32'jhn310_09', 5
   if: Mem(ObjReg1)
     hitSoftKnockdown: 1
@@ -6442,8 +6537,13 @@ beginState: s32'ThrowExe'
   addNamerakaMoveX: -40000
   sprite: s32'jhn310_17', 3
   addNamerakaMoveX: -30000
-  sprite: s32'jhn310_18', 3
+  sprite: s32'jhn310_18', 2
   addNamerakaMoveX: -30000
+  gotoLabel: s32'end'
+  endLabel: 
+  beginLabel: s32'end'
+  sprite: s32'keep', 1
+  endLabel: 
 endState: 
 
 beginState: s32'NmlAtkAirThrow'
@@ -6491,8 +6591,8 @@ beginState: s32'AirThrowExe'
     hitAirPushbackX: Val(15000)
     hitAirPushbackY: Val(-25000)
     groundBounceCount: 1
-    groundBounceXVelocity: 10000
-    groundBounceYVelocity: 5000
+    groundBounceXVelocity: 5000
+    groundBounceYVelocity: 12000
     upon: (AFTER_FRAME_STEP_EX)
       ifOperation: (IS_EQUAL), Mem(ActionTime), Val(28)
         clearRegisteredUponCode: (AFTER_FRAME_STEP_EX)
@@ -7261,7 +7361,7 @@ beginState: s32'AirMistFiner_Attack_A'
     guardType: (HIGH)
     atkAngle: 45
     pushbackX: 50
-    hitStop: 5
+    hitStop: 3
     hitRedRomanCancelTime: 7
     attackFrontDirection: (SELF)
     storeValue: Mem(CmnCharaReg11), Val(1000000)
@@ -7351,7 +7451,7 @@ beginState: s32'AirMistFiner_Attack_B'
     guardType: (HIGH)
     atkAngle: 0
     pushbackX: 50
-    hitStop: 5
+    hitStop: 3
     hitRedRomanCancelTime: 7
     storeValue: Mem(CmnCharaReg11), Val(1000000)
     storeValue: Mem(CmnCharaReg12), Val(0)
@@ -7437,7 +7537,7 @@ beginState: s32'AirMistFiner_Attack_C'
     guardType: (HIGH)
     atkAngle: -45
     pushbackX: 50
-    hitStop: 5
+    hitStop: 3
     hitRedRomanCancelTime: 7
     storeValue: Mem(CmnCharaReg11), Val(1000000)
     storeValue: Mem(CmnCharaReg12), Val(0)
@@ -8263,7 +8363,7 @@ beginState: s32'SoregaOrenonada'
     enableRomanCancelMove: 0
     characterSfx: s32'SE_BTL_JHN_KAKUSEI_02'
     callSubroutineWithArgs: s32'cmn_screenshake', Val(3), Val(4), Val(0), Val(0)
-  endUpon:
+  endUpon: 
   cmnSfx: s32'SE_BTL_CMN_Swing_Grap_Heavy_L'
   sprite: s32'jhn500_06', 3
   if: Mem(ActReg0)
@@ -8746,7 +8846,7 @@ beginState: s32'JHN_Ultimate2_exe'
     attackLevel: 4
     hitEffectSlash: 1
     disableHitstop: 0
-    damage: Val(95)
+    damage: Val(100)
     atkAngle: 70
     hitSoftKnockdown: 0
     tensionGainOnConnect: 0

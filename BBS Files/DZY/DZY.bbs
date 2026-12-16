@@ -7157,10 +7157,6 @@ beginState: s32'NmlAtk5A'
     displayMesh: s32'Nehalo', 1
     displayMesh: s32'Nearms', 1
     displayMesh: s32'Newingadd', 1
-    checkMoveFlag: (ENEMY_AIRBORNE)
-    if: Mem(Tmp)
-      setProration: 80
-    endIf: 
   endUpon: 
   sprite: s32'dzy200_00', 3
   sprite: s32'dzy200_01', 2
@@ -7271,10 +7267,6 @@ beginState: s32'NmlAtk2A'
     displayMesh: s32'Nehead_low', 1
     displayMesh: s32'Nehalo', 1
     displayMesh: s32'Nearms', 1
-    checkMoveFlag: (ENEMY_AIRBORNE)
-    if: Mem(Tmp)
-      setProration: 80
-    endIf: 
   endUpon: 
   sprite: s32'dzy230_00', 2
   sprite: s32'dzy230_01', 2
@@ -9333,6 +9325,8 @@ endState:
 beginState: s32'DZY_Special1'
   upon: (IMMEDIATE)
     attackIgnoreCaution: 1
+    addWhiffCancelOption: s32'DZY_Special1_S_Add'
+    addWhiffCancelOption: s32'DZY_Special1_HS_Add'
     statsActionName: s32'DZY_Special1_S'
     checkCurrentStateEntryName: s32'DZY_Special1_HS'
     if: Mem(Tmp)
@@ -9672,17 +9666,14 @@ beginState: s32'DZY_Special4_HS'
     hitAirPushbackYOverTime: Val(90), Val(6), Val(12)
     hitGravity: Val(500)
     hitGravityOverTime: Val(200), Val(10), Val(30)
-    counterHitWallBounceXVelocityPercent: 50
-    counterHitWallBounceGravity: 1000
-    counterHitWallBounceCount: 1
-    wallBounceInCornerOnly: 0
-    resetWallBounceParams: 1
     rollDuration: 1
     rollCount: 1
     hitSoftKnockdown: 0
     upon: (ENEMY_GUARD)
       clearRegisteredUponCode: (ENEMY_GUARD)
       pushbackXForHit: 400
+      setGuardCrushDuration: 39
+      callSubroutine: s32'cmn_AtkGuardBreak'
       hitAirPushbackX: Val(15000)
       hitAirPushbackY: Val(35000)
       hitGravity: Val(3000)
@@ -9733,14 +9724,14 @@ beginState: s32'DZY_Special4_HS'
   createObject: s32'dzy_404_sparks_n06', (PLAYER)
   recoveryState: 
   sprite: s32'dzy404_12', 4
-  sprite: s32'dzy404_13', 3
-  sprite: s32'dzy404_14', 3
-  sprite: s32'dzy404_15', 3
+  sprite: s32'dzy404_13', 4
+  sprite: s32'dzy404_14', 4
+  sprite: s32'dzy404_15', 4
   createObject: s32'dzy_404_sword_del', (PLAYER)
-  sprite: s32'dzy404_16', 3
-  sprite: s32'dzy404_17', 3
-  sprite: s32'dzy404_18', 3
-  sprite: s32'dzy404_19', 3
+  sprite: s32'dzy404_16', 4
+  sprite: s32'dzy404_17', 4
+  sprite: s32'dzy404_18', 4
+  sprite: s32'dzy404_19', 4
   sprite: s32'dzy404_20', 4
   callSubroutine: s32'cmnNandemoCancel'
   sprite: s32'dzy404_21', 4
@@ -10682,6 +10673,7 @@ beginState: s32'WSB_Master_Slide'
   endLabel: 
   gotoLabel: s32'loop'
   beginLabel: s32'brake'
+  gotoLabelIf: s32'shine_brake', Mem(PlayerVal0)
   sprite: s32'dzy033_00', 3
   storeValue: Mem(PlayerVal1), Val(0)
   sprite: s32'dzy033_01', 4
@@ -10832,6 +10824,7 @@ beginState: s32'WSB_Master_Up'
   endLabel: 
   gotoLabel: s32'jump_loop'
   beginLabel: s32'landing'
+  gotoLabelIf: s32'shine_brake', Mem(PlayerVal0)
   sprite: s32'dzy021_22', 4
   storeValue: Mem(PlayerVal1), Val(0)
   sprite: s32'dzy021_23', 4
@@ -10997,6 +10990,7 @@ beginState: s32'WSB_Master_Down'
   endLabel: 
   gotoLabel: s32'jump_loop'
   beginLabel: s32'landing'
+  gotoLabelIf: s32'shine_brake', Mem(PlayerVal0)
   sprite: s32'dzy021_22', 4
   storeValue: Mem(PlayerVal1), Val(0)
   sprite: s32'dzy021_23', 4
@@ -11140,6 +11134,7 @@ beginState: s32'WSB_Master_Bound'
   endLabel: 
   gotoLabel: s32'loop'
   beginLabel: s32'landing'
+  gotoLabelIf: s32'shine_brake', Mem(PlayerVal0)
   sprite: s32'dzy033_00', 3
   storeValue: Mem(PlayerVal1), Val(0)
   cmnSfx: s32'SE_BTL_CMN_DashEnd_Def_Stone'
@@ -11325,6 +11320,7 @@ beginState: s32'WorldSideBreak_Master_DS'
   endLabel: 
   gotoLabel: s32'loop'
   beginLabel: s32'landing'
+  gotoLabelIf: s32'shine_brake', Mem(PlayerVal0)
   sprite: s32'dzy021_22', 3
   storeValue: Mem(PlayerVal1), Val(0)
   sprite: s32'dzy021_23', 4
@@ -11428,6 +11424,7 @@ beginState: s32'WorldSideBreak_Master_DF'
   endLabel: 
   gotoLabel: s32'loop'
   beginLabel: s32'landing'
+  gotoLabelIf: s32'shine_brake', Mem(PlayerVal0)
   sprite: s32'dzy021_22', 3
   storeValue: Mem(PlayerVal1), Val(0)
   sprite: s32'dzy021_23', 3

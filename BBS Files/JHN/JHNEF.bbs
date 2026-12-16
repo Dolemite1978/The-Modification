@@ -1429,7 +1429,7 @@ beginState: s32'ThrowCard_zwei_obj'
     specialAttack: 
     callSubroutine: s32'cmn_AtkLv2'
     ifOperation: (IS_EQUAL), Mem(SentToObject0), Val(3)
-    callSubroutine: s32'cmn_AtkLv0'
+      callSubroutine: s32'cmn_AtkLv0'
     endIf: 
     setProjectileDurability: 1
     damage: Val(23)

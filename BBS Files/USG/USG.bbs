@@ -2349,6 +2349,128 @@ beginState: s32'EventUsa_301_07_JamDark'
   setColorRGBA: 180, 180, 180, 20
 endState: 
 
+beginState: s32'Event062_Down'
+  sprite: s32'usg062_19', 2147483647
+  endLabel: 
+endState: 
+
+beginState: s32'Event061'
+  sprite: s32'usg064_00', 3
+  sprite: s32'usg064_01', 3
+  sprite: s32'usg064_02', 3
+  sprite: s32'usg064_03', 3
+  sprite: s32'usg064_04', 3
+  sprite: s32'usg064_05', 3
+  sprite: s32'usg064_06', 3
+  sprite: s32'usg064_07', 3
+  sprite: s32'usg064_08', 3
+  sprite: s32'usg064_09', 3
+  endLabel: 
+  jumpToState: s32'EventStand_NEAR'
+endState: 
+
+beginState: s32'Event060_Down'
+  sprite: s32'usg060_16', 2147483647
+  endLabel: 
+endState: 
+
+beginState: s32'Event061'
+  sprite: s32'usg061_00', 3
+  sprite: s32'usg061_01', 3
+  sprite: s32'usg061_02', 3
+  sprite: s32'usg061_03', 3
+  sprite: s32'usg061_04', 3
+  sprite: s32'usg061_05', 3
+  sprite: s32'usg061_06', 3
+  sprite: s32'usg061_07', 3
+  sprite: s32'usg061_08', 3
+  sprite: s32'usg061_09', 3
+  endLabel: 
+  jumpToState: s32'EventStand_NEAR'
+endState: 
+
+beginState: s32'Event306a_money_stop'
+  sprite: s32'usg306_00', 5
+  displayMesh: s32'Speyes2p', 1
+  sprite: s32'usg306_01', 5
+  createObject: s32'USG_306_mnp01', (PLAYER)
+  sprite: s32'usg306_02', 5
+  sprite: s32'usg306_10', 5
+  sprite: s32'usg306_11', 5
+  sprite: s32'usg306_12', 5
+  sprite: s32'usg306_13', 5
+  sprite: s32'usg306_14', 5
+  sprite: s32'usg306_15', 5
+  sprite: s32'usg306_16', 5
+  sprite: s32'usg306_17', 5
+  sprite: s32'usg306_18', 5
+  sprite: s32'usg306_19', 5
+  sprite: s32'usg306_20', 5
+  sprite: s32'usg306_21', 5
+  sprite: s32'usg306_22', 5
+  sprite: s32'usg306_23', 5
+  createObject: s32'USG_306_kira', (PLAYER)
+  sprite: s32'usg306_24', 5
+  sprite: s32'usg306_25', 5
+  sprite: s32'usg306_26', 5
+  sprite: s32'usg306_27', 2147483647
+  endLabel: 
+endState: 
+
+beginState: s32'EventStand_ScreenOut'
+  sprite: s32'usg000_00', 2147483647
+  haltMomentum: 1
+  setNoCollision: 0
+  checkScreenCollision: 0
+  endLabel: 
+endState: 
+
+beginState: s32'KAO_EventD_Walk'
+  zLine: (NEAR_DISTANCE), 5
+  sprite: s32'usg030_00', 3
+  physicsXImpulse: Val(8000)
+  beginLabel: s32'loop'
+  sprite: s32'usg030_01', 3
+  sprite: s32'usg030_02', 3
+  sprite: s32'usg030_03', 3
+  sprite: s32'usg030_04', 3
+  shoesSfx: 0, (PLAYER)
+  sprite: s32'usg030_05', 3
+  sprite: s32'usg030_06', 3
+  sprite: s32'usg030_07', 3
+  sprite: s32'usg030_08', 3
+  sprite: s32'usg030_09', 3
+  shoesSfx: 0, (PLAYER)
+  sprite: s32'usg030_10', 3
+  sprite: s32'usg030_11', 3
+  sprite: s32'usg030_12', 3
+  endLabel: 
+  gotoLabel: s32'loop'
+endState: 
+
+beginState: s32'KAO_EventD_Walk2'
+  zLine: (NEAR_DISTANCE), 5
+  sprite: s32'usg030_00', 2
+  physicsXImpulse: Val(6000)
+  beginLabel: s32'loop'
+  sprite: s32'usg030_01', 2
+  sprite: s32'usg030_02', 2
+  sprite: s32'usg030_03', 2
+  sprite: s32'usg030_04', 2
+  shoesSfx: 0, (PLAYER)
+  sprite: s32'usg030_05', 2
+  sprite: s32'usg030_06', 2
+  sprite: s32'usg030_07', 2
+  sprite: s32'usg030_08', 2
+  sprite: s32'usg030_09', 2
+  shoesSfx: 0, (PLAYER)
+  sprite: s32'usg030_10', 2
+  sprite: s32'usg030_11', 2
+  sprite: s32'usg030_12', 2
+  endLabel: 
+  gotoLabel: s32'loop'
+endState: 
+
 beginSubroutine: s32'PreInit'
   charaName: s16'usg'
 endSubroutine: 
@@ -2399,7 +2521,7 @@ beginSubroutine: s32'RoundInit'
   pushboxWidthAir: 100000
   pushboxHeightAir: 275000
   pushboxHeightLowAir: -125000
-  closeSlashRange: 240000
+  closeSlashRange: 270000
   shoesType: (SHOES_HEAL)
   initCharacterSize: (SMALL)
   privateFlag: 0
@@ -2928,33 +3050,39 @@ beginSubroutine: s32'RoundInit'
   registerMove: s32'CmnVAirJump'
   registerMove: s32'CmnBAirJump'
   registerMove: s32'CmnFAirJump'
-  registerMove: s32'USG_Special_07'
-  registerMove: s32'USG_Special_06_S'
-  registerMove: s32'USG_Special_06_K'
-  registerMove: s32'USG_Special_06_P'
-  registerMove: s32'USG_Special_10'
-  registerMove: s32'USG_Special_06_D'
-  registerMove: s32'USG_Special_03_Air_easy'
-  registerMove: s32'USG_Special_02_Air_easy'
-  registerMove: s32'USG_Special_01_Air_easy'
+ifNot: Mem(IsStylishMode)
+    registerMove: s32'USG_Special_07'
+    registerMove: s32'USG_Special_06_S'
+    registerMove: s32'USG_Special_06_K'
+    registerMove: s32'USG_Special_06_P'
+    registerMove: s32'USG_Special_10'
+    registerMove: s32'USG_Special_06_D'
+    registerMove: s32'USG_Special_03_Air_easy'
+    registerMove: s32'USG_Special_02_Air_easy'
+    registerMove: s32'USG_Special_01_Air_easy'
+  endIf: 
   registerMove: s32'Cancel_FDash'
-  registerMove: s32'USG_Special_04_HS'
-  registerMove: s32'USG_Special_04_S'
-  registerMove: s32'USG_Special_04_K'
-  registerMove: s32'USG_Special_03'
-  registerMove: s32'USG_Special_03_Air'
-  registerMove: s32'USG_Special_02'
-  registerMove: s32'USG_Special_02_Air'
-  registerMove: s32'USG_Special_01'
-  registerMove: s32'USG_Special_01_Air'
-  registerMove: s32'USG_Special_09'
-  registerMove: s32'USG_Special_05'
-  registerMove: s32'USG_Special_08'
+  ifNot: Mem(IsStylishMode)
+    registerMove: s32'USG_Special_04_HS'
+    registerMove: s32'USG_Special_04_S'
+    registerMove: s32'USG_Special_04_K'
+    registerMove: s32'USG_Special_03'
+    registerMove: s32'USG_Special_03_Air'
+    registerMove: s32'USG_Special_02'
+    registerMove: s32'USG_Special_02_Air'
+    registerMove: s32'USG_Special_01'
+    registerMove: s32'USG_Special_01_Air'
+    registerMove: s32'USG_Special_09'
+    registerMove: s32'USG_Special_05'
+    registerMove: s32'USG_Special_08'
+  endIf: 
   registerMove: s32'WildAssault'
   registerMove: s32'FaultlessPressureLand'
   registerMove: s32'FaultlessPressureAir'
-  registerMove: s32'USG_ULT_01'
-  registerMove: s32'USG_ULT_02'
+  ifNot: Mem(IsStylishMode)
+    registerMove: s32'USG_ULT_01'
+    registerMove: s32'USG_ULT_02'
+  endIf: 
   registerMove: s32'FaultlessDefenceStand'
   registerMove: s32'FaultlessDefenceCrouch'
   registerMove: s32'FaultlessDefenceAir'
@@ -3240,6 +3368,7 @@ beginSubroutine: s32'RoundInit'
   setVoiceConditionChara: 1, s32'ask'
   setVoiceConditionChara: 1, s32'ven'
   setVoiceConditionChara: 1, s32'sin'
+  setVoiceConditionChara: 1, s32'kao'
   statsSkillCheck: 0, s32'NmlAtk5A'
   statsSkillCheck: 1, s32'NmlAtk5B'
   statsSkillCheck: 2, s32'NmlAtk5CNear'
@@ -7081,6 +7210,10 @@ beginSubroutine: s32'usg_CheckEnemyName'
   if: Mem(Tmp)
     returnValue: 0, 1
   endIf: 
+  ifOpponentCharacterMain: s16'kao'
+  if: Mem(Tmp)
+    returnValue: 0, 1
+  endIf: 
 endSubroutine: 
 
 beginState: s32'CmnActMatchWin'
@@ -7774,6 +7907,21 @@ beginState: s32'NmlAtk6B'
   shortHitstop: 0
   hitRedRomanCancelTime: 0
   hit: 
+  if: Mem(IsStylishMode)
+    upon: (HIT_OR_GUARD_ANY_OBJECT)
+      clearRegisteredUponCode: (HIT_OR_GUARD_ANY_OBJECT)
+      if: Mem(ARendaChain)
+        beginStylishComboSlot: s32'StylishComboSlot0', s32'USG_Special_03'
+          callSubroutineWithArgs: s32'cmn_Stylish_Input', Val(0), Val(0), Val(0), Val(0)
+        endMove: 
+      endIf: 
+      else: 
+        beginStylishComboSlot: s32'StylishComboSlot0', s32'USG_Special_03'
+          callSubroutineWithArgs: s32'cmn_Stylish_Input', Val(1), Val(0), Val(0), Val(0)
+        endMove: 
+      endElse: 
+    endUpon: 
+  endIf: 
   sprite: s32'usg211_06', 4
   callSubroutine: s32'cmn_AttackEnd'
   sprite: s32'usg211_07', 4
@@ -7829,8 +7977,8 @@ beginState: s32'NmlAtk2B'
   recoveryState: 
   sprite: s32'usg231_04', 4
   sprite: s32'usg231_05', 4
-  sprite: s32'usg231_06', 4
-  sprite: s32'usg231_07', 2
+  sprite: s32'usg231_06', 3
+  sprite: s32'usg231_07', 4
   callSubroutine: s32'cmnNandemoCancelC'
   sprite: s32'usg231_08', 4
 endState: 
@@ -7900,9 +8048,9 @@ beginState: s32'NmlAtk5CNear'
   sprite: s32'usg202_06', 3
   sprite: s32'usg202_07', 3
   sprite: s32'usg202_08', 2
-  sprite: s32'usg202_09', 3
-  callSubroutine: s32'cmnNandemoCancel'
+  sprite: s32'usg202_09', 2
   sprite: s32'usg202_10', 4
+  callSubroutine: s32'cmnNandemoCancel'
   sprite: s32'usg202_11', 4
   sprite: s32'usg202_12', 4
   sprite: s32'usg202_13', 4
@@ -7942,7 +8090,7 @@ beginState: s32'NmlAtk5CFar'
   endUpon: 
   sprite: s32'usg203_00', 2
   sprite: s32'usg203_00', 1
-  inertiaPercent: 120
+  inertiaPercent: 150
   sprite: s32'usg203_01', 2
   sprite: s32'usg203_02', 2
   attackVoiceLine: 1, -1
@@ -8056,8 +8204,8 @@ beginState: s32'NmlAtk5D'
   sprite: s32'usg204_04', 1
   addNamerakaMoveX: 25000
   sprite: s32'usg204_05', 3
-  physicsXImpulse: Val(30000)
-  velocityXPercentEachFrame: 80
+  physicsXImpulse: Val(45000)
+  velocityXPercentEachFrame: 77
   sprite: s32'usg204_06', 1
   cmnSfx: s32'SE_BTL_CMN_Swing_Grap_Sharp_L'
   sprite: s32'usg204_07', 3
@@ -8510,6 +8658,10 @@ beginState: s32'NmlAtk2E'
   sprite: s32'usg234_03', 2
   sprite: s32'usg234_04', 1
   cmnSfx: s32'SE_BTL_CMN_Swing_Grap_Heavy_M'
+  physicsXImpulse: Val(10000)
+  velocityXPercentEachFrame: 90
+  createArgScale: 0, 500
+  createParticleWithArg2: s32'bg_dash', (PLAYER)
   sprite: s32'usg234_05', 2
   createObject: s32'USG_234_atk', (PLAYER)
   hit: 
@@ -9398,13 +9550,12 @@ beginState: s32'NmlAtkThrow'
     callSubroutine: s32'cmnNmlAtkThrowInit'
     attackLockAction: s32'ThrowExe'
     throwRange: 90000
-    attackRange: -1, -1, 90000, -50000
     callSubroutine: s32'cmnthrow_land_timer'
     callSubroutine: s32'USG_EnemyCheck'
-    storeValue: Mem(ObjReg2), Val(0)
+    storeValue: Mem(ObjReg1), Val(0)
     checkCurrentStateEntryName: s32'NmlAtkBackThrow'
     if: Mem(Tmp)
-      storeValue: Mem(ObjReg2), Val(1)
+      storeValue: Mem(ObjReg1), Val(1)
     endIf: 
   endUpon: 
   sprite: s32'usg311_00', 1
@@ -9538,7 +9689,7 @@ beginState: s32'ThrowExe'
   damage: Val(60)
   atkAngle: 80
   hitStop: 20
-  if: Mem(ObjReg2)
+  if: Mem(ObjReg1)
     hitSoftKnockdown: 1
   endIf: 
   else: 
@@ -9716,10 +9867,10 @@ beginSubroutine: s32'Atk_USG_Special1_Lock'
   callSubroutine: s32'cmnNohosei'
   callSubroutine: s32'cmnAtkTemplNageDageki'
   storeValue: Mem(CmnCharaReg11), Val(100000000)
-  storeValue: Mem(CmnCharaReg12), Val(5)
+  storeValue: Mem(CmnCharaReg12), Val(0)
   storeValue: Mem(CmnCharaReg13), Val(1)
   callSubroutineWithArgs: s32'cmn_hosei', Val(1), Val(1), Val(0), Val(0)
-  damage: Val(100)
+  damage: Val(70)
   atkAngle: 30
   hitEffectFire: 1
   hitSoftKnockdown: 0
@@ -9741,9 +9892,10 @@ beginSubroutine: s32'Atk_USG_Special1_Lock'
   hitGravityOverTime: Val(100), Val(10), Val(15)
   ifNot: Mem(CmnCharaReg5)
     attackExHitParam: Val(1), 0, 1, 1, (DEFENDER), Mem(CmnCharaReg7)
-    forceWallBreak: 1
-    disableWallBreak: 1
-    wallBreakLimitTime: 10
+    wallBounceCount: 1
+    wallBounceInCornerOnly: 1
+    wallstickDuration: 60
+    counterHitWallstickDuration: 60
     wallBlowoffType: (BLOWOFF_UP)
   endIf: 
   upon: (MAIN_PLAYER_RECEIVE_ATTACK)
@@ -9818,7 +9970,7 @@ beginState: s32'USG_Special_01'
                       timeSlow: 0
                       enableRomanCancelMove: 0
                       nextHitActionName: s32'USG_Special_01'
-                      damage: Val(20)
+                      damage: Val(30)
                       pushbackX: 0
                       atkAngle: 30
                       disableHitstop: 0
@@ -9828,7 +9980,7 @@ beginState: s32'USG_Special_01'
                       attackFrontDirection: (SELF)
                       attackRange: 350000, 0, -1, -1
                       storeValue: Mem(CmnCharaReg11), Val(100000000)
-                      storeValue: Mem(CmnCharaReg12), Val(5)
+                      storeValue: Mem(CmnCharaReg12), Val(0)
                       storeValue: Mem(CmnCharaReg13), Val(1)
                       callSubroutineWithArgs: s32'cmn_hosei', Val(1), Val(1), Val(0), Val(0)
                       groundHitEffect: (AIR_STRONG)
@@ -10046,7 +10198,7 @@ beginState: s32'USG_Special_01_Air'
                       attackFrontDirection: (SELF)
                       attackRange: 350000, 0, -1, -1
                       storeValue: Mem(CmnCharaReg11), Val(100000000)
-                      storeValue: Mem(CmnCharaReg12), Val(5)
+                      storeValue: Mem(CmnCharaReg12), Val(0)
                       storeValue: Mem(CmnCharaReg13), Val(1)
                       callSubroutineWithArgs: s32'cmn_hosei', Val(1), Val(1), Val(0), Val(0)
                       groundHitEffect: (AIR_STRONG)
@@ -10564,6 +10716,7 @@ endState:
 beginState: s32'USG_Special_03'
   upon: (IMMEDIATE)
     callSubroutine: s32'cmn_AtkLv3'
+    callSubroutine: s32'cmn_countertype_middle'
     damage: Val(40)
     if: Mem(PlayerVal2)
       damagePercent: 150
@@ -10610,7 +10763,7 @@ beginState: s32'USG_Special_03'
       hitAirPushbackX: Val(8000)
       hitAirPushbackY: Val(20000)
       hitAirPushbackYOverTime: Val(60), Val(5), Val(11)
-      hitGravity: Val(2000)
+      hitGravity: Val(3200)
       hitGravityOverTime: Val(100), Val(10), Val(35)
       statsActionName: s32'USG_Special_03_buff'
       missionName: s32'USG_Special_03_Ex'
@@ -10676,7 +10829,7 @@ beginState: s32'USG_Special_03'
   else: 
     deactivateObjectByName: s32'usg_404FireLeg01_Max'
     createObject: s32'usg_404Fire01_Max', (PLAYER)
-    pushbackX: 75
+    pushbackX: 70
     cameraShakeEX: s32'Impact', 900, 0, 15, 0, s32'shake_easeout'
   endElse: 
   addNamerakaMoveX: 80000
@@ -10687,7 +10840,7 @@ beginState: s32'USG_Special_03'
   voiceLine: s16'vxxx202'
   cmnSfx: s32'SE_BTL_CMN_Swing_Grap_Heavy_M'
   sprite: s32'usg404_06', 4
-  sprite: s32'usg404_07', 5
+  sprite: s32'usg404_07', 3
   recoveryState: 
   extendPushboxX: 0
   velocityXPercentEachFrame: 80
@@ -10696,7 +10849,7 @@ beginState: s32'USG_Special_03'
     callSubroutine: s32'cmnNandemoCancel'
   endIf: 
   sprite: s32'usg404_09', 3
-  sprite: s32'usg404_10', 2
+  sprite: s32'usg404_10', 4
   sprite: s32'usg404_11', 4
   callSubroutine: s32'cmnNandemoCancel'
   sprite: s32'usg404_12', 4
@@ -10708,6 +10861,7 @@ endState:
 beginState: s32'USG_Special_03_Air'
   upon: (IMMEDIATE)
     callSubroutine: s32'cmn_AtkLv3'
+    callSubroutine: s32'cmn_countertype_middle'
     damage: Val(40)
     if: Mem(PlayerVal2)
       damagePercent: 150
@@ -10740,7 +10894,7 @@ beginState: s32'USG_Special_03_Air'
       hitAirPushbackX: Val(8000)
       hitAirPushbackY: Val(20000)
       hitAirPushbackYOverTime: Val(60), Val(5), Val(11)
-      hitGravity: Val(2000)
+      hitGravity: Val(3200)
       hitGravityOverTime: Val(100), Val(10), Val(35)
       statsActionName: s32'USG_Special_03_Air_buff'
       missionName: s32'USG_Special_03_Air_Ex'
@@ -10838,7 +10992,7 @@ beginState: s32'USG_Special_03_Air'
   voiceLine: s16'vxxx202'
   cmnSfx: s32'SE_BTL_CMN_Swing_Grap_Heavy_M'
   sprite: s32'usg404_06', 4
-  sprite: s32'usg404_07', 5
+  sprite: s32'usg404_07', 3
   recoveryState: 
   extendPushboxX: 0
   velocityXPercentEachFrame: 80
@@ -10847,7 +11001,7 @@ beginState: s32'USG_Special_03_Air'
     callSubroutine: s32'cmnNandemoCancel'
   endIf: 
   sprite: s32'usg404_09', 3
-  sprite: s32'usg404_10', 2
+  sprite: s32'usg404_10', 4
   sprite: s32'usg404_11', 4
   callSubroutine: s32'cmnNandemoCancel'
   sprite: s32'usg404_12', 4
@@ -10859,19 +11013,19 @@ endState:
 beginState: s32'USG_Special_04'
   upon: (IMMEDIATE)
     attackIgnoreCaution: 1
-    checkCurrentStateEntryName: s32'USG_Special_04_K'
+    checkStateEntryNameCopyFrom: s32'USG_Special_04_K'
     if: Mem(Tmp)
       storeValue: Mem(ActReg0), Val(1)
       statsActionName: s32'USG_Special_04_K'
       missionName: s32'USG_Special_04_K'
     endIf: 
-    checkCurrentStateEntryName: s32'USG_Special_04_S'
+    checkStateEntryNameCopyFrom: s32'USG_Special_04_S'
     if: Mem(Tmp)
       storeValue: Mem(ActReg0), Val(2)
       statsActionName: s32'USG_Special_04_S'
       missionName: s32'USG_Special_04_S'
     endIf: 
-    checkCurrentStateEntryName: s32'USG_Special_04_HS'
+    checkStateEntryNameCopyFrom: s32'USG_Special_04_HS'
     if: Mem(Tmp)
       storeValue: Mem(ActReg0), Val(3)
       statsActionName: s32'USG_Special_04_HS'
@@ -10880,14 +11034,26 @@ beginState: s32'USG_Special_04'
     upon: (NO_STOP_IDLING)
       ifOperation: (IS_EQUAL), Mem(ActReg0), Val(1)
         checkInput: (INPUT_HOLD_K)
+     if: Mem(IsStylishMode)
+          callSubroutineWithArgs: s32'cmn_Stylish_CheckInputEx', Val(1), Val(0), Val(0), Val(0)
+          storeValue: Mem(Tmp), Mem(ReturnValue)
+        endIf: 
       endIf: 
       else: 
         ifOperation: (IS_EQUAL), Mem(ActReg0), Val(2)
           checkInput: (INPUT_HOLD_S)
+          if: Mem(IsStylishMode)
+            callSubroutineWithArgs: s32'cmn_Stylish_CheckInputEx', Val(1), Val(0), Val(0), Val(0)
+            storeValue: Mem(Tmp), Mem(ReturnValue)
+          endIf: 
         endIf: 
         else: 
           ifOperation: (IS_EQUAL), Mem(ActReg0), Val(3)
             checkInput: (INPUT_HOLD_H)
+            if: Mem(IsStylishMode)
+              callSubroutineWithArgs: s32'cmn_Stylish_CheckInputEx', Val(1), Val(0), Val(0), Val(0)
+              storeValue: Mem(Tmp), Mem(ReturnValue)
+            endIf: 
           endIf: 
         endElse: 
       endElse: 
@@ -10920,15 +11086,15 @@ beginState: s32'USG_Special_04'
   storeValue: Mem(ActReg2), Val(1)
   sprite: s32'usg406_07', 3
   createObject: s32'usg406_Kanji04', (PLAYER)
-  checkCurrentStateEntryName: s32'USG_Special_04_K'
+  checkStateEntryNameCopyFrom: s32'USG_Special_04_K'
   if: Mem(Tmp)
     statsActionName: s32'USG_Special_04_K_hold'
   endIf: 
-  checkCurrentStateEntryName: s32'USG_Special_04_S'
+  checkStateEntryNameCopyFrom: s32'USG_Special_04_S'
   if: Mem(Tmp)
     statsActionName: s32'USG_Special_04_S_hold'
   endIf: 
-  checkCurrentStateEntryName: s32'USG_Special_04_HS'
+  checkStateEntryNameCopyFrom: s32'USG_Special_04_HS'
   if: Mem(Tmp)
     statsActionName: s32'USG_Special_04_HS_hold'
   endIf: 
@@ -10961,9 +11127,7 @@ beginState: s32'USG_Special_04'
   sprite: s32'usg406_12', 4
   beginLabel: s32'charge2'
   sprite: s32'usg406_13', 3
-  if: Mem(ActReg2)
-    voiceLine: s16'vxxx203'
-  endIf: 
+  voiceLine: s16'vxxx203'
   sprite: s32'usg406_14', 3
   sprite: s32'usg406_15', 3
   sprite: s32'usg406_16', 3
@@ -10993,11 +11157,10 @@ beginState: s32'USG_Special_04'
     ifOperation: (IS_EQUAL), Mem(ActReg0), Val(3)
       storeValue: Mem(PlayerVal2), Val(1)
     endIf: 
-    voiceLine: s16'vxxx203'
   endElse: 
-  sprite: s32'usg406_19', 4
-  sprite: s32'usg406_20', 4
-  sprite: s32'usg406_21', 4
+  sprite: s32'usg406_19', 2
+  sprite: s32'usg406_20', 2
+  sprite: s32'usg406_21', 2
   ifNot: Mem(ActReg2)
     callSubroutine: s32'cmnNandemoCancel'
   endIf: 
@@ -11009,6 +11172,7 @@ endState:
 beginState: s32'USG_Special_05'
   upon: (IMMEDIATE)
     attackIgnoreCaution: 1
+    counterHitUkeru: 1
     addWhiffCancelOption: s32'USG_Special_06_P'
     addWhiffCancelOption: s32'USG_Special_06_K'
     addWhiffCancelOption: s32'USG_Special_06_S'
@@ -11112,6 +11276,7 @@ beginState: s32'USG_Special_07'
     callSubroutine: s32'cmn_countertype_middle'
     damage: Val(55)
     atkAngle: 30
+    pushbackX: 80
     counterHitSoftKnockdown: 0
     attackFrontDirection: (SELF)
     storeValue: Mem(CmnCharaReg11), Val(100000000)
@@ -11137,7 +11302,7 @@ beginState: s32'USG_Special_07'
   callSubroutineWithArgs: s32'cmnAddTensionGG', Val(2), Val(0), Val(0), Val(0)
   physicsXImpulse: Val(52000)
   velocityXPercentEachFrame: 86
-  sprite: s32'usg412_01', 2
+  sprite: s32'usg412_01', 1
   sprite: s32'usg412_01', 1
   velocityXPercentEachFrame: 60
   sprite: s32'usg412_02', 3
@@ -11174,8 +11339,7 @@ endState:
 beginState: s32'USG_Special_08'
   upon: (IMMEDIATE)
     attackIgnoreCaution: 1
-    counterHitUkeru: 0
-    recoveryState: 
+    counterHitUkeru: 1
     addWhiffCancelOption: s32'USG_Special_01_Air'
     addWhiffCancelOption: s32'USG_Special_02_Air'
     addWhiffCancelOption: s32'USG_Special_03_Air'
@@ -11189,6 +11353,18 @@ beginState: s32'USG_Special_08'
     resetEasyInputD: 
     senkoInputNormal: 6
     bufferSpecialInput: 6
+    upon: (IDLING)
+      if: Mem(ActReg0)
+        checkInput: (INPUT_ANY_FORWARD)
+        if: Mem(Tmp)
+          addVelocityX: 0, 600
+        endIf: 
+        checkInput: (INPUT_ANY_BACK)
+        if: Mem(Tmp)
+          addVelocityX: 0, -500
+        endIf: 
+      endIf: 
+    endUpon: 
   endUpon: 
   sprite: s32'usg415_00', 2
   callSubroutineWithArgs: s32'cmnAddTensionGG', Val(5), Val(0), Val(0), Val(0)
@@ -11197,6 +11373,7 @@ beginState: s32'USG_Special_08'
   createObject: s32'USG_415_smoke01', (PLAYER)
   sprite: s32'usg415_02', 2
   sprite: s32'usg415_03', 3
+  storeValue: Mem(ActReg0), Val(1)
   createParticleWithArg2: s32'bg_jump', (PLAYER_LAND)
   createObject: s32'USG_415_smoke02', (PLAYER)
   physicsXImpulse: Val(8000)
@@ -11220,6 +11397,7 @@ beginState: s32'USG_Special_08'
   resetGravity: 
   enableWhiffCancel: 0
   callSubroutine: s32'cmnNandemoCancelA'
+  storeValue: Mem(ActReg0), Val(0)
   sprite: s32'usg415_17', 2
   sprite: s32'usg415_18', 3
   endLabel: 
@@ -11235,6 +11413,7 @@ beginState: s32'USG_Special_08'
   resetGravity: 
   enableWhiffCancel: 0
   callSubroutine: s32'cmnNandemoCancelA'
+  storeValue: Mem(ActReg0), Val(0)
   sprite: s32'usg415_11', 2
   sprite: s32'usg415_12', 3
   endLabel: 
@@ -11250,6 +11429,9 @@ beginState: s32'USG_Special_09'
   upon: (IMMEDIATE)
     attackIgnoreCaution: 1
     resetEasyInputP: 
+    if: Mem(IsStylishMode)
+      resetEasyInputHS: 
+    endIf: 
     addWhiffCancelOption: s32'USG_Special_10'
   endUpon: 
   sprite: s32'usg416_00', 2
@@ -11313,7 +11495,7 @@ endState:
 beginState: s32'USG_Special_10'
   upon: (IMMEDIATE)
     callSubroutine: s32'cmn_AtkLv3'
-    callSubroutineWithArgs: s32'cmnMutekiRC', Val(1), Val(0), Val(0), Val(0)
+     callSubroutineWithArgs: s32'cmnMutekiRC', Val(1), Val(1), Val(0), Val(0)
     damage: Val(50)
     pushbackX: 150
     hitSoftKnockdown: 0
@@ -11324,7 +11506,7 @@ beginState: s32'USG_Special_10'
     callSubroutine: s32'cmn_hosei'
     groundHitEffect: (AIR_STRONG)
     airHitEffect: (AIR_STRONG)
-    hitAirPushbackX: Val(40000)
+    hitAirPushbackX: Val(30000)
     hitAirPushbackY: Val(10000)
     rollDuration: 4
     upon: (ENEMY_GUARD)
@@ -11695,6 +11877,14 @@ beginSubroutine: s32'USG_ULT_01_Kick_PositionCheck'
       endRunOnObject: 
     endIf: 
   endIf: 
+  ifOperation: (IS_EQUAL), Mem(ObjReg0), Val(35)
+    ifOperation: (IS_EQUAL), Mem(ActReg1), Val(1)
+      runOnObject: (LOCKED)
+        exPointFResetObject: (To3_ENEMY_MAIN_PLAYER), (PLAYER), 20000, 0
+        moveToPosType: (SELF), (EX_POINT_F)
+      endRunOnObject: 
+    endIf: 
+  endIf: 
 endSubroutine: 
 
 beginState: s32'USG_ULT_01'
@@ -11786,7 +11976,7 @@ beginState: s32'USG_ULT_01'
   beginLabel: s32'attack'
   sprite: s32'usg500_04', 1
   sprite: s32'usg500_07', 2
-  physicsXImpulse: Val(120000)
+  physicsXImpulse: Val(80000)
   velocityXPercentEachFrame: 80
   sprite: s32'usg500_08', 2
   createObject: s32'USG_500_bake', (PLAYER)

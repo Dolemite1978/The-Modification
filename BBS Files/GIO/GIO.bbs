@@ -6878,7 +6878,7 @@ beginState: s32'NmlAtk2C'
     callSubroutine: s32'cmn_hosei'
     airHitEffect: (AIR_FACE_DOWN)
     hitAirPushbackX: Val(2000)
-    hitAirPushbackY: Val(7000)
+    hitAirPushbackY: Val(9000)
     pushbackYPerComboScaleCount: 10
     considerHitAirPushbackY: 5
     addGatlingOption: s32'NmlAtk5D'
@@ -6900,6 +6900,10 @@ beginState: s32'NmlAtk2C'
   createObject: s32'Gio232_01bake', (PLAYER)
   hit: 
   cmnSfx: s32'SE_BTL_CMN_Swing_Grap_Heavy_S'
+  physicsXImpulse: Val(10000)
+  velocityXPercentEachFrame: 90
+  createArgScale: 0, 500
+  createParticleWithArg2: s32'bg_dash', (PLAYER)
   sprite: s32'gio232_05', 1
   sprite: s32'gio232_06', 1
   sprite: s32'gio232_07', 1
@@ -6916,7 +6920,7 @@ beginState: s32'NmlAtk2C'
   callSubroutine: s32'cmn_hosei'
   damage: Val(18)
   pushbackX: 50
-  guardType: (LOW)
+  guardType: (ANY)
   callSubroutine: s32'cmn_fuwafuwafuwa'
   airHitEffect: (AIR_FACE_DOWN)
   hitAirPushbackX: Val(5000)
@@ -6929,6 +6933,7 @@ beginState: s32'NmlAtk2C'
   sprite: s32'gio232_10', 2
   callSubroutine: s32'cmn_AttackEnd'
   extendPushboxX: 0
+  haltMomentum: 1
   sprite: s32'gio232_11', 1
   sprite: s32'gio232_12', 2
   sprite: s32'gio232_13', 2
@@ -8086,8 +8091,8 @@ beginState: s32'NmlAtkAir5E'
   sprite: s32'gio254_04', 1
   sprite: s32'gio254_05', 1
   sprite: s32'gio254_06', 1
-  sprite: s32'gio254_07', 2
-  sprite: s32'gio254_08', 2
+  sprite: s32'gio254_07', 1
+  sprite: s32'gio254_08', 1
   sprite: s32'gio254_09', 3
   createObject: s32'Gio254_02bake', (PLAYER)
   createObject: s32'Gio254_02Eff', (PLAYER)

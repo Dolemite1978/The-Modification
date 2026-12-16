@@ -599,10 +599,14 @@ beginState: s32'cmn_MissionCMN_010'
         if: Mem(TrialTumbleNum)
           missionSealAll: 0
           missionSealAttack: 0
-          missionSealJump: 1
           modifyVar: (ADD), Mem(ActReg0), Val(1)
           ifOperation: (IS_GREATER_OR_EQUAL), Mem(ActReg0), Val(600)
             missionMiss: 
+          endIf: 
+          ifOperation: (IS_EQUAL), Mem(TrialTumbleNum), Val(2)
+            ifOperationInObject: (IS_EQUAL), (PLAYER), Mem(Dir), Val(1)
+              missionFail: s32'IrekaeJump'
+            endIf: 
           endIf: 
         endIf: 
       endElse: 
@@ -613,23 +617,20 @@ beginState: s32'cmn_MissionCMN_010'
         missionKeyStart: -1
       endIf: 
     endUpon: 
-    upon: (ENEMY_GUARD_AFTER_FIX_PARAM)
-      runOnObject: (PLAYER)
-        storeValue: Mem(TrialExVal0), Mem(Dir)
-      endRunOnObject: 
-      checkCurrentStateName: (PLAYER), s32'AlphaBlade_yoko'
+    upon: (ENEMY_RECEIVE_ATTACK_AFTER_FIX_PARAM)
+      checkCurrentStateName: (PLAYER), s32'NmlAtk6A'
       if: Mem(Tmp)
-        ifOperation: (IS_EQUAL), Mem(TrialTumbleNum), Val(2)
-          ifOperation: (IS_EQUAL), Mem(TrialExVal0), Val(1)
-            missionFail: s32'hidariAlphaBlade'
-          endIf: 
+        ifOperation: (IS_EQUAL), Mem(TrialTumbleNum), Val(1)
+          ifOperationInObject: (IS_EQUAL), (PLAYER), Mem(Dir), Val(0)
+            missionFail: s32'migi6P'
+          endIf:
           else: 
             missionMiss: 
           endElse: 
         endIf: 
-        ifOperation: (IS_EQUAL), Mem(TrialTumbleNum), Val(1)
-          ifOperation: (IS_EQUAL), Mem(TrialExVal0), Val(0)
-            missionFail: s32'migiAlphaBlade'
+        ifOperation: (IS_EQUAL), Mem(TrialTumbleNum), Val(3)
+          ifOperationInObject: (IS_EQUAL), (PLAYER), Mem(Dir), Val(1)
+            missionFail: s32'hidari6P'
           endIf: 
           else: 
             missionMiss: 
@@ -639,9 +640,6 @@ beginState: s32'cmn_MissionCMN_010'
       else: 
         missionMiss: 
       endElse: 
-    endUpon: 
-    upon: (ENEMY_RECEIVE_ATTACK_AFTER_FIX_PARAM)
-      missionMiss: 
     endUpon: 
   endUpon: 
   sprite: s32'null', 2147483647
@@ -5425,6 +5423,11 @@ beginState: s32'cmn_MissionCMN_084'
         runOnObject: (ENEMY)
           storeValue: Mem(HitPoint), Val(100)
         endRunOnObject: 
+        ifOperationInObject: (IS_EQUAL), (PLAYER), Mem(IsStylishMode), Val(1)
+          runOnObject: (ENEMY)
+            storeValue: Mem(HitPoint), Val(75)
+          endRunOnObject: 
+        endIf: 
       endIf: 
     endUpon: 
   endUpon: 
@@ -9728,6 +9731,7 @@ beginState: s32'cmn_MissionCMN_142'
       endUpon: 
       sprite: s32'null', 2147483647
     endState: 
+
     beginState: s32'cmn_MissionCMN_144'
       upon: (IMMEDIATE)
         sendValuesToObject: 2, 115, 0, 1
@@ -9794,7 +9798,8 @@ beginState: s32'cmn_MissionCMN_142'
         endUpon: 
       endUpon: 
       sprite: s32'null', 2147483647
-    endState: 
+    endState:
+
     beginState: s32'cmn_MissionCMN_145'
       upon: (IMMEDIATE)
         sendValuesToObject: 2, 115, 0, 1
@@ -9874,6 +9879,7 @@ beginState: s32'cmn_MissionCMN_142'
       endUpon: 
       sprite: s32'null', 2147483647
     endState: 
+
     beginState: s32'cmn_MissionCMN_146'
       upon: (IMMEDIATE)
         sendValuesToObject: 2, 115, 0, 1
@@ -9924,6 +9930,7 @@ beginState: s32'cmn_MissionCMN_142'
       endUpon: 
       sprite: s32'null', 2147483647
     endState: 
+
     beginState: s32'cmn_MissionCMN_147'
       upon: (IMMEDIATE)
         sendValuesToObject: 2, 115, 0, 1
@@ -9986,6 +9993,7 @@ beginState: s32'cmn_MissionCMN_142'
         endUpon: 
         sprite: s32'null', 2147483647
       endState: 
+
       beginState: s32'cmn_MissionCMN_148'
         upon: (IMMEDIATE)
           sendValuesToObject: 2, 115, 0, 1
@@ -10066,6 +10074,7 @@ beginState: s32'cmn_MissionCMN_142'
         endUpon: 
         sprite: s32'null', 2147483647
       endState: 
+
       beginState: s32'cmn_MissionCMN_149'
         upon: (IMMEDIATE)
           sendValuesToObject: 2, 115, 0, 1
@@ -10131,6 +10140,7 @@ beginState: s32'cmn_MissionCMN_142'
         endUpon: 
         sprite: s32'null', 2147483647
       endState: 
+
       beginState: s32'cmn_MissionCMN_150'
         upon: (IMMEDIATE)
           sendValuesToObject: 2, 115, 0, 1
@@ -10206,7 +10216,8 @@ beginState: s32'cmn_MissionCMN_142'
           endUpon: 
         endUpon: 
         sprite: s32'null', 2147483647
-      endState: 
+      endState:
+
       beginState: s32'cmn_MissionCMN_151'
         upon: (IMMEDIATE)
           sendValuesToObject: 2, 115, 0, 1
@@ -10409,6 +10420,7 @@ beginState: s32'cmn_MissionCMN_142'
     endUpon: 
     sprite: s32'null', 2147483647
   endState: 
+
   beginState: s32'cmn_MissionCMN_154'
     upon: (IMMEDIATE)
       sendValuesToObject: 2, 115, 0, 1
@@ -10466,6 +10478,7 @@ beginState: s32'cmn_MissionCMN_142'
     endUpon: 
     sprite: s32'null', 2147483647
   endState: 
+
   beginState: s32'cmn_MissionCMN_155'
     upon: (IMMEDIATE)
       sendValuesToObject: 2, 115, 0, 1
@@ -11848,6 +11861,524 @@ beginState: s32'cmn_MissionCMN_172'
   sprite: s32'null', 2147483647
 endState: 
 
+beginState: s32'cmn_MissionCMN_173'
+  upon: (IMMEDIATE)
+    sendValuesToObject: 2, 115, 0, 1
+    createObjectWithArg: s32'cmn_TrialTokeiMain', (PLAYER)
+    stackObject: (STACK0), (PREVIOUS)
+    missionSealAll: 1
+    missionSealAttack: 1
+    callSubroutineWithArgs: s32'cosShotCheck', Val(1), Val(0), Val(0), Val(0)
+    storeValue: Mem(TrialExVal0), Val(0)
+    storeValue: Mem(TrialExVal1), Val(0)
+    runOnObject: (PLAYER)
+      storeValue: Mem(BurstVal), Val(0)
+    endRunOnObject: 
+    runOnObject: (ENEMY)
+      storeValue: Mem(BurstVal), Val(0)
+    endRunOnObject: 
+    upon: (IDLING)
+      isObjectActive: (STACK0)
+      if: Mem(Tmp)
+      endIf: 
+      else: 
+        if: Mem(TrialTumbleNum)
+          missionSealGuard: 0
+          modifyVar: (ADD), Mem(ActReg0), Val(1)
+          runOnObject: (PLAYER)
+            storeValue: Mem(Tension), Val(0)
+          endRunOnObject: 
+          checkCurrentStateName: (ENEMY), s32'KAO_SP09_BS_Land'
+          if: Mem(Tmp)
+            storeValue: Mem(TrialExVal0), Val(1)
+          endIf: 
+          ifOperation: (IS_EQUAL), Mem(TrialExVal0), Val(1)
+            runOnObject: (ENEMY)
+              storeValue: Mem(TrialExVal1), Mem(IsNeutral)
+            endRunOnObject: 
+            if: Mem(TrialExVal1)
+              missionMiss: 
+            endIf: 
+          endIf: 
+        endIf: 
+      endElse: 
+    endUpon: 
+    upon: (MISSION_FAIL)
+      ifOperation: (IS_EQUAL), Mem(TrialTumbleNum), Val(1)
+        sendSignalToAction: s32'cmn_TrialTokeiMain', (SIGNAL0)
+        missionKeyStart: -1
+      endIf: 
+    endUpon: 
+    upon: (PLAYER_GUARD_AFTER_FIX_PARAM)
+      missionFail: s32'Guardseyo'
+      checkCurrentStateName: (ENEMY), s32'NmlAtk5CFar'
+      if: Mem(Tmp)
+        missionSealAll: 0
+        missionSealAttack: 0
+        callSubroutineWithArgs: s32'cosShotCheck', Val(0), Val(0), Val(0), Val(0)
+      endIf: 
+      checkCurrentStateName: (ENEMY), s32'NmlAtk6C'
+      if: Mem(Tmp)
+        missionSealAll: 0
+        missionSealAttack: 0
+        callSubroutineWithArgs: s32'cosShotCheck', Val(0), Val(0), Val(0), Val(0)
+      endIf: 
+      checkCurrentStateName: (ENEMY), s32'NmlAtk2D'
+      if: Mem(Tmp)
+        missionSealAll: 0
+        missionSealAttack: 0
+        callSubroutineWithArgs: s32'cosShotCheck', Val(0), Val(0), Val(0), Val(0)
+      endIf: 
+      checkCurrentStateName: (ENEMY), s32'KAO_SP09_BS_Land'
+      if: Mem(Tmp)
+        missionMiss: 
+      endIf: 
+    endUpon: 
+    upon: (PLAYER_RECEIVE_ATTACK_AFTER_FIX_PARAM)
+      missionMiss: 
+    endUpon: 
+    upon: (ENEMY_GUARD_AFTER_FIX_PARAM)
+      missionMiss: 
+    endUpon: 
+    upon: (ENEMY_RECEIVE_ATTACK_AFTER_FIX_PARAM)
+      checkCurrentStateName: (ENEMY), s32'KAO_SP09_BS_Land'
+      if: Mem(Tmp)
+        missionFail: s32'WarikomeScythe'
+      endIf: 
+      else: 
+        missionMiss: 
+      endElse: 
+    endUpon: 
+    sprite: s32'null', 2147483647
+endState: 
+
+beginState: s32'cmn_MissionCMN_174'
+  upon: (IMMEDIATE)
+    sendValuesToObject: 2, 115, 0, 1
+    createObjectWithArg: s32'cmn_TrialTokeiMain', (PLAYER)
+    stackObject: (STACK0), (PREVIOUS)
+    missionSealAll: 1
+    missionSealAttack: 1
+    callSubroutineWithArgs: s32'cosShotCheck', Val(1), Val(0), Val(0), Val(0)
+    runOnObject: (PLAYER)
+      storeValue: Mem(BurstVal), Val(0)
+    endRunOnObject: 
+    runOnObject: (ENEMY)
+      storeValue: Mem(BurstVal), Val(0)
+    endRunOnObject: 
+    upon: (IDLING)
+      isObjectActive: (STACK0)
+      if: Mem(Tmp)
+      endIf: 
+      else: 
+        if: Mem(TrialTumbleNum)
+          missionSealGuard: 0
+          modifyVar: (ADD), Mem(ActReg0), Val(1)
+          runOnObject: (PLAYER)
+            storeValue: Mem(Tension), Val(0)
+          endRunOnObject: 
+        endIf: 
+      endElse: 
+    endUpon: 
+    upon: (MISSION_FAIL)
+      ifOperation: (IS_EQUAL), Mem(TrialTumbleNum), Val(1)
+        sendSignalToAction: s32'cmn_TrialTokeiMain', (SIGNAL0)
+        missionKeyStart: -1
+      endIf: 
+    endUpon: 
+    upon: (PLAYER_GUARD_AFTER_FIX_PARAM)
+      missionFail: s32'Guardseyo'
+      checkCurrentStateName: (ENEMY), s32'KAO_SP03_GH_Land'
+      if: Mem(Tmp)
+        missionFail: s32'GuardHades'
+      endIf: 
+    endUpon: 
+    upon: (PLAYER_RECEIVE_ATTACK_AFTER_FIX_PARAM)
+      missionMiss: 
+    endUpon: 
+    sprite: s32'null', 2147483647
+endState: 
+
+beginState: s32'cmn_MissionCMN_175'
+  upon: (IMMEDIATE)
+    sendValuesToObject: 2, 115, 0, 1
+    createObjectWithArg: s32'cmn_TrialTokeiMain', (PLAYER)
+    stackObject: (STACK0), (PREVIOUS)
+    missionSealAll: 1
+    missionSealAttack: 1
+    runOnObject: (PLAYER)
+      storeValue: Mem(BurstVal), Val(0)
+    endRunOnObject: 
+    runOnObject: (ENEMY)
+      storeValue: Mem(BurstVal), Val(0)
+    endRunOnObject: 
+    upon: (IDLING)
+      isObjectActive: (STACK0)
+      if: Mem(Tmp)
+      endIf: 
+      else: 
+        if: Mem(TrialTumbleNum)
+          missionSealAll: 0
+          missionSealAttack: 0
+          modifyVar: (ADD), Mem(ActReg0), Val(1)
+          ifOperation: (IS_GREATER_OR_EQUAL), Mem(ActReg0), Val(900)
+            missionMiss: 
+          endIf: 
+        endIf: 
+      endElse: 
+    endUpon: 
+    upon: (MISSION_FAIL)
+      ifOperation: (IS_EQUAL), Mem(TrialTumbleNum), Val(1)
+        sendSignalToAction: s32'cmn_TrialTokeiMain', (SIGNAL0)
+      endIf: 
+    endUpon: 
+  endUpon: 
+  sprite: s32'null', 2147483647
+endState: 
+
+beginState: s32'cmn_MissionCMN_176'
+  upon: (IMMEDIATE)
+    sendValuesToObject: 2, 115, 0, 1
+    createObjectWithArg: s32'cmn_TrialTokeiMain', (PLAYER)
+    stackObject: (STACK0), (PREVIOUS)
+    missionSealAll: 1
+    missionSealAttack: 1
+    runOnObject: (PLAYER)
+      storeValue: Mem(BurstVal), Val(0)
+    endRunOnObject: 
+    runOnObject: (ENEMY)
+      storeValue: Mem(BurstVal), Val(0)
+    endRunOnObject: 
+    upon: (IDLING)
+      isObjectActive: (STACK0)
+      if: Mem(Tmp)
+      endIf: 
+      else: 
+        if: Mem(TrialTumbleNum)
+          missionSealAll: 0
+          missionSealAttack: 0
+          modifyVar: (ADD), Mem(ActReg0), Val(1)
+          ifOperation: (IS_GREATER_OR_EQUAL), Mem(ActReg0), Val(900)
+            missionMiss: 
+          endIf: 
+        endIf: 
+      endElse: 
+    endUpon: 
+    upon: (MISSION_FAIL)
+      ifOperation: (IS_EQUAL), Mem(TrialTumbleNum), Val(1)
+        sendSignalToAction: s32'cmn_TrialTokeiMain', (SIGNAL0)
+      endIf: 
+    endUpon: 
+  endUpon: 
+  sprite: s32'null', 2147483647
+endState: 
+
+beginState: s32'cmn_MissionCMN_177'
+  upon: (IMMEDIATE)
+    sendValuesToObject: 2, 115, 0, 1
+    createObjectWithArg: s32'cmn_TrialTokeiMain', (PLAYER)
+    stackObject: (STACK0), (PREVIOUS)
+    missionSealAll: 1
+    missionSealAttack: 1
+    runOnObject: (PLAYER)
+      storeValue: Mem(BurstVal), Val(0)
+    endRunOnObject: 
+    runOnObject: (ENEMY)
+      storeValue: Mem(BurstVal), Val(0)
+    endRunOnObject: 
+    upon: (IDLING)
+      isObjectActive: (STACK0)
+      if: Mem(Tmp)
+      endIf: 
+      else: 
+        if: Mem(TrialTumbleNum)
+          missionSealAll: 0
+          missionSealAttack: 0
+          modifyVar: (ADD), Mem(ActReg0), Val(1)
+          ifOperation: (IS_GREATER_OR_EQUAL), Mem(ActReg0), Val(2400)
+            missionMiss: 
+          endIf: 
+        endIf: 
+      endElse: 
+    endUpon: 
+    upon: (MISSION_FAIL)
+      ifOperation: (IS_EQUAL), Mem(TrialTumbleNum), Val(1)
+        sendSignalToAction: s32'cmn_TrialTokeiMain', (SIGNAL0)
+      endIf: 
+    endUpon: 
+  endUpon: 
+  sprite: s32'null', 2147483647
+endState: 
+
+beginState: s32'cmn_MissionCMN_178'
+  upon: (IMMEDIATE)
+    sendValuesToObject: 2, 115, 0, 1
+    createObjectWithArg: s32'cmn_TrialTokeiMain', (PLAYER)
+    stackObject: (STACK0), (PREVIOUS)
+    missionSealAll: 1
+    missionSealAttack: 1
+    runOnObject: (PLAYER)
+      storeValue: Mem(BurstVal), Val(0)
+    endRunOnObject: 
+    runOnObject: (ENEMY)
+      storeValue: Mem(BurstVal), Val(0)
+    endRunOnObject: 
+    upon: (IDLING)
+      isObjectActive: (STACK0)
+      if: Mem(Tmp)
+      endIf: 
+      else: 
+        if: Mem(TrialTumbleNum)
+          missionSealAll: 0
+          missionSealAttack: 0
+          modifyVar: (ADD), Mem(ActReg0), Val(1)
+          ifOperation: (IS_GREATER_OR_EQUAL), Mem(ActReg0), Val(1800)
+            missionMiss: 
+          endIf: 
+        endIf: 
+      endElse: 
+    endUpon: 
+    upon: (MISSION_FAIL)
+      ifOperation: (IS_EQUAL), Mem(TrialTumbleNum), Val(1)
+        sendSignalToAction: s32'cmn_TrialTokeiMain', (SIGNAL0)
+      endIf: 
+    endUpon: 
+  endUpon: 
+  sprite: s32'null', 2147483647
+endState: 
+
+beginState: s32'cmn_MissionCMN_179'
+  upon: (IMMEDIATE)
+    sendValuesToObject: 2, 115, 0, 1
+    createObjectWithArg: s32'cmn_TrialTokeiMain', (PLAYER)
+    stackObject: (STACK0), (PREVIOUS)
+    missionSealAll: 1
+    missionSealAttack: 1
+    runOnObject: (PLAYER)
+      storeValue: Mem(BurstVal), Val(0)
+    endRunOnObject: 
+    runOnObject: (ENEMY)
+      storeValue: Mem(BurstVal), Val(0)
+    endRunOnObject: 
+    upon: (IDLING)
+      isObjectActive: (STACK0)
+      if: Mem(Tmp)
+      endIf: 
+      else: 
+        if: Mem(TrialTumbleNum)
+          missionSealAll: 0
+          missionSealAttack: 0
+          modifyVar: (ADD), Mem(ActReg0), Val(1)
+          ifOperation: (IS_GREATER_OR_EQUAL), Mem(ActReg0), Val(900)
+            missionMiss: 
+          endIf: 
+        endIf: 
+      endElse: 
+    endUpon: 
+    upon: (MISSION_FAIL)
+      ifOperation: (IS_EQUAL), Mem(TrialTumbleNum), Val(1)
+        sendSignalToAction: s32'cmn_TrialTokeiMain', (SIGNAL0)
+      endIf: 
+    endUpon: 
+    upon: (ENEMY_RECEIVE_ATTACK_AFTER_FIX_PARAM)
+      ifOperationInObject: (IS_EQUAL), (PLAYER), Mem(ARendaChain), Val(1)
+        checkCurrentStateName: (PLAYER), s32'BanditRevolver_Land'
+        if: Mem(Tmp)
+          missionFail: s32'MISN_LightChain_ST'
+        endIf: 
+      endIf: 
+      ifOperationInObject: (IS_EQUAL), (PLAYER), Mem(BRendaChain), Val(1)
+        checkCurrentStateName: (PLAYER), s32'BanditRevolver_Land'
+        if: Mem(Tmp)
+          missionFail: s32'MISN_MediumChain_ST'
+        endIf: 
+        checkCurrentStateName: (PLAYER), s32'Fefnir'
+        if: Mem(Tmp)
+          missionFail: s32'MISN_MediumChain_ST'
+        endIf: 
+      endIf: 
+      ifOperationInObject: (IS_EQUAL), (PLAYER), Mem(CRendaChain), Val(1)
+        checkCurrentStateName: (PLAYER), s32'Fefnir'
+        if: Mem(Tmp)
+          missionFail: s32'MISN_HeavyChain_ST'
+        endIf: 
+      endIf: 
+    endUpon: 
+  endUpon: 
+  sprite: s32'null', 2147483647
+endState: 
+
+beginState: s32'cmn_MissionCMN_180'
+  upon: (IMMEDIATE)
+    sendValuesToObject: 2, 115, 0, 1
+    createObjectWithArg: s32'cmn_TrialTokeiMain', (PLAYER)
+    stackObject: (STACK0), (PREVIOUS)
+    missionSealAll: 1
+    missionSealAttack: 1
+    runOnObject: (PLAYER)
+      storeValue: Mem(BurstVal), Val(0)
+    endRunOnObject: 
+    runOnObject: (ENEMY)
+      storeValue: Mem(BurstVal), Val(0)
+    endRunOnObject: 
+    upon: (IDLING)
+      isObjectActive: (STACK0)
+      if: Mem(Tmp)
+      endIf: 
+      else: 
+        if: Mem(TrialTumbleNum)
+          missionSealAll: 0
+          missionSealAttack: 0
+          modifyVar: (ADD), Mem(ActReg0), Val(1)
+          ifOperation: (IS_GREATER_OR_EQUAL), Mem(ActReg0), Val(900)
+            missionMiss: 
+          endIf: 
+        endIf: 
+      endElse: 
+    endUpon: 
+    upon: (MISSION_FAIL)
+      ifOperation: (IS_EQUAL), Mem(TrialTumbleNum), Val(1)
+        sendSignalToAction: s32'cmn_TrialTokeiMain', (SIGNAL0)
+      endIf: 
+    endUpon: 
+    upon: (ENEMY_GUARD_AFTER_FIX_PARAM)
+      ifOperationInObject: (IS_EQUAL), (PLAYER), Mem(ARendaChain), Val(1)
+        checkCurrentStateName: (PLAYER), s32'Fefnir'
+        if: Mem(Tmp)
+          missionFail: s32'MISN_LightChain_ST'
+        endIf: 
+      endIf: 
+      ifOperationInObject: (IS_EQUAL), (PLAYER), Mem(BRendaChain), Val(1)
+        checkCurrentStateName: (PLAYER), s32'Fefnir'
+        if: Mem(Tmp)
+          missionFail: s32'MISN_MediumChain_ST'
+        endIf: 
+      endIf: 
+      ifOperationInObject: (IS_EQUAL), (PLAYER), Mem(CRendaChain), Val(1)
+        checkCurrentStateName: (PLAYER), s32'Fefnir'
+        if: Mem(Tmp)
+          missionFail: s32'MISN_HeavyChain_ST'
+        endIf: 
+        checkCurrentStateName: (PLAYER), s32'BanditBringer_Land'
+        if: Mem(Tmp)
+          missionFail: s32'MISN_HeavyChain_ST'
+        endIf: 
+      endIf: 
+    endUpon: 
+  endUpon: 
+  sprite: s32'null', 2147483647
+endState: 
+
+beginState: s32'cmn_MissionCMN_181'
+  upon: (IMMEDIATE)
+    sendValuesToObject: 2, 115, 0, 1
+    createObjectWithArg: s32'cmn_TrialTokeiMain', (PLAYER)
+    stackObject: (STACK0), (PREVIOUS)
+    missionSealAll: 1
+    missionSealAttack: 1
+    runOnObject: (PLAYER)
+      storeValue: Mem(BurstVal), Val(15000)
+    endRunOnObject: 
+    runOnObject: (ENEMY)
+      storeValue: Mem(BurstVal), Val(0)
+    endRunOnObject: 
+    upon: (IDLING)
+      isObjectActive: (STACK0)
+      if: Mem(Tmp)
+      endIf: 
+      else: 
+        if: Mem(TrialTumbleNum)
+          missionSealAll: 0
+          missionSealAttack: 0
+          modifyVar: (ADD), Mem(ActReg0), Val(1)
+          ifOperation: (IS_GREATER_OR_EQUAL), Mem(ActReg0), Val(300)
+            missionMiss: 
+          endIf: 
+        endIf: 
+        checkCurrentStateName: (PLAYER), s32'VolcanicViperLandS'
+        if: Mem(Tmp)
+          ifOperationInObject: (IS_EQUAL), (PLAYER), Mem(BurstVal), Val(15000)
+            missionMiss: 
+          endIf: 
+          else: 
+            missionFail: s32'VolcanicViperLandS_ST'
+          endElse: 
+        endIf: 
+        ifOperationInObject: (IS_LESSER_OR_EQUAL), (PLAYER), Mem(BurstVal), Val(500)
+          missionMiss: 
+        endIf: 
+      endElse: 
+    endUpon: 
+    upon: (MISSION_FAIL)
+      ifOperation: (IS_EQUAL), Mem(TrialTumbleNum), Val(1)
+        sendSignalToAction: s32'cmn_TrialTokeiMain', (SIGNAL0)
+      endIf: 
+    endUpon: 
+  endUpon: 
+  sprite: s32'null', 2147483647
+endState: 
+
+beginState: s32'cmn_MissionCMN_182'
+  upon: (IMMEDIATE)
+    sendValuesToObject: 2, 115, 0, 1
+    createObjectWithArg: s32'cmn_TrialTokeiMain', (PLAYER)
+    stackObject: (STACK0), (PREVIOUS)
+    missionSealAll: 1
+    missionSealAttack: 1
+    missionSealGuard: 0
+    storeValue: Mem(TrialExVal0), Val(0)
+    runOnObject: (PLAYER)
+      storeValue: Mem(BurstVal), Val(0)
+    endRunOnObject: 
+    runOnObject: (ENEMY)
+      storeValue: Mem(BurstVal), Val(0)
+    endRunOnObject: 
+    upon: (IDLING)
+      isObjectActive: (STACK0)
+      if: Mem(Tmp)
+      endIf: 
+      else: 
+        if: Mem(TrialTumbleNum)
+          modifyVar: (ADD), Mem(ActReg0), Val(1)
+          ifOperation: (IS_GREATER_OR_EQUAL), Mem(ActReg0), Val(150)
+            runOnObject: (ENEMY)
+              storeValue: Mem(TrialExVal0), Mem(PlayerDamageOrGuard)
+            endRunOnObject: 
+            ifNot: Mem(TrialExVal0)
+              missionMiss: 
+            endIf: 
+          endIf: 
+          callSubroutineWithArgs: s32'cosShotCheck', Val(1), Val(0), Val(0), Val(0)
+        endIf: 
+      endElse: 
+    endUpon: 
+    upon: (MISSION_FAIL)
+      ifOperation: (IS_EQUAL), Mem(TrialTumbleNum), Val(1)
+        sendSignalToAction: s32'cmn_TrialTokeiMain', (SIGNAL0)
+        missionKeyStart: -1
+      endIf: 
+    endUpon: 
+    upon: (PLAYER_RECEIVE_ATTACK_AFTER_FIX_PARAM)
+      missionMiss: 
+    endUpon: 
+    upon: (PLAYER_GUARD_AFTER_FIX_PARAM)
+      missionSealAttack: 0
+      callSubroutineWithArgs: s32'cosShotCheck', Val(0), Val(0), Val(0), Val(0)
+      checkCurrentStateName: (ENEMY), s32'ShirudoLand'
+      if: Mem(Tmp)
+        missionMiss: 
+      endIf: 
+      else: 
+        missionFail: s32'Guardseyo'
+      endElse: 
+    endUpon: 
+    upon: (ENEMY_RECEIVE_ATTACK_AFTER_FIX_PARAM)
+      missionFail: s32'SildoHangeki'
+    endUpon: 
+  endUpon: 
+  sprite: s32'null', 2147483647
+endState: 
+
 beginState: s32'cmn_MissionLSN_000'
   upon: (IMMEDIATE)
     sendValuesToObject: 2, 115, 0, 1
@@ -12553,11 +13084,17 @@ beginSubroutine: s32'cmn_SkillInit'
     moveType: (GOLD_BURST)
     characterState: (NONE)
     moveAlias: s32'CmnActBurst'
+  ifNot: Mem(IsStylishMode)
     moveInput: (INPUT_PRESS_D)
     moveInput: (INPUT_PRESS_S)
     moveInput: (INPUT_BOOLEAN_OR)
     moveInput: (INPUT_PRESS_D)
     moveInput: (INPUT_PRESS_H)
+  endIf: 
+    else: 
+      moveInput: (INPUT_PRESS_D)
+      moveInput: (INPUT_PRESS_S)
+    endElse: 
     addMoveFlag: (CAN_BURST)
     addMoveFlag: (BATTLING)
     addMoveFlag: (NOT_DRAMA_ASSIST)
@@ -12573,11 +13110,17 @@ beginSubroutine: s32'cmn_SkillInit'
     moveType: (BLUE_BURST)
     characterState: (NONE)
     moveAlias: s32'CmnActBurst'
-    moveInput: (INPUT_PRESS_D)
-    moveInput: (INPUT_PRESS_S)
-    moveInput: (INPUT_BOOLEAN_OR)
-    moveInput: (INPUT_PRESS_D)
-    moveInput: (INPUT_PRESS_H)
+ifNot: Mem(IsStylishMode)
+      moveInput: (INPUT_PRESS_D)
+      moveInput: (INPUT_PRESS_S)
+      moveInput: (INPUT_BOOLEAN_OR)
+      moveInput: (INPUT_PRESS_D)
+      moveInput: (INPUT_PRESS_H)
+    endIf: 
+    else: 
+      moveInput: (INPUT_PRESS_D)
+      moveInput: (INPUT_PRESS_S)
+    endElse:     
     addMoveFlag: (CAN_BURST)
     addMoveFlag: (BATTLING)
     moveHitOrBlockstunCondition: (HIT_OR_BLOCKSTUN_ONLY)
@@ -12668,9 +13211,17 @@ beginSubroutine: s32'cmn_SkillInit'
     moveType: (FAULTLESS_DEFENCE)
     characterState: (STANDING)
     moveAlias: s32'CmnActMidGuardLoop'
-    moveInput: (INPUT_DISALLOW_UP)
-    moveInput: (INPUT_EASY_GUARD_BACK)
-    moveInput: (INPUT_HOLD_2_BUTTONS)
+    ifNot: Mem(IsStylishMode)
+      moveInput: (INPUT_DISALLOW_UP)
+      moveInput: (INPUT_EASY_GUARD_BACK)
+      moveInput: (INPUT_HOLD_2_BUTTONS)
+    endIf: 
+    else: 
+      moveInput: (INPUT_DISALLOW_UP)
+      moveInput: (INPUT_EASY_GUARD_BACK)
+      moveInput: (INPUT_HOLD_K)
+      moveInput: (INPUT_HOLD_S)
+    endElse: 
     moveInput: (INPUT_BOOLEAN_OR)
     moveInput: (INPUT_DISALLOW_UP)
     moveInput: (INPUT_EASY_GUARD_BACK)
@@ -12684,9 +13235,17 @@ beginSubroutine: s32'cmn_SkillInit'
     moveType: (FAULTLESS_DEFENCE)
     characterState: (CROUCHING)
     moveAlias: s32'CmnActCrouchGuardLoop'
-    moveInput: (INPUT_ANY_DOWN)
-    moveInput: (INPUT_EASY_GUARD_BACK)
-    moveInput: (INPUT_HOLD_2_BUTTONS)
+    ifNot: Mem(IsStylishMode)
+      moveInput: (INPUT_ANY_DOWN)
+      moveInput: (INPUT_EASY_GUARD_BACK)
+      moveInput: (INPUT_HOLD_2_BUTTONS)
+    endIf: 
+    else: 
+      moveInput: (INPUT_ANY_DOWN)
+      moveInput: (INPUT_EASY_GUARD_BACK)
+      moveInput: (INPUT_HOLD_K)
+      moveInput: (INPUT_HOLD_S)
+    endElse: 
     moveInput: (INPUT_BOOLEAN_OR)
     moveInput: (INPUT_ANY_DOWN)
     moveInput: (INPUT_EASY_GUARD_BACK)
@@ -12700,8 +13259,15 @@ beginSubroutine: s32'cmn_SkillInit'
     moveType: (FAULTLESS_DEFENCE)
     characterState: (JUMPING)
     moveAlias: s32'CmnActAirGuardLoop'
-    moveInput: (INPUT_EASY_GUARD_BACK)
-    moveInput: (INPUT_HOLD_2_BUTTONS)
+    ifNot: Mem(IsStylishMode)
+      moveInput: (INPUT_EASY_GUARD_BACK)
+      moveInput: (INPUT_HOLD_2_BUTTONS)
+    endIf: 
+    else: 
+      moveInput: (INPUT_EASY_GUARD_BACK)
+      moveInput: (INPUT_HOLD_K)
+      moveInput: (INPUT_HOLD_S)
+    endElse: 
     moveInput: (INPUT_BOOLEAN_OR)
     moveInput: (INPUT_EASY_GUARD_BACK)
     moveInput: (INPUT_HOLD_FD)
@@ -12715,11 +13281,17 @@ beginSubroutine: s32'cmn_SkillInit'
     moveSubType: (DEFLECT_SHIELD)
     characterState: (STANDING)
     moveAlias: s32'CmnActFaultlessPressureLand'
-    moveInput: (INPUT_PRESS_D)
-    moveInput: (INPUT_PRESS_P)
-    moveInput: (INPUT_BOOLEAN_OR)
-    moveInput: (INPUT_PRESS_D)
-    moveInput: (INPUT_PRESS_K)
+    ifNot: Mem(IsStylishMode)
+      moveInput: (INPUT_PRESS_D)
+      moveInput: (INPUT_PRESS_P)
+      moveInput: (INPUT_BOOLEAN_OR)
+      moveInput: (INPUT_PRESS_D)
+      moveInput: (INPUT_PRESS_K)
+    endIf: 
+    else: 
+      moveInput: (INPUT_PRESS_D)
+      moveInput: (INPUT_PRESS_P)
+    endElse: 
     addMoveFlag: (REQUIRES_50_BURST)
     addMoveFlag: (NOT_DRAMA_ASSIST)
     moveHitOrBlockstunCondition: (BLOCKSTUN_OK)
@@ -12735,11 +13307,17 @@ beginSubroutine: s32'cmn_SkillInit'
     moveSubType: (DEFLECT_SHIELD)
     characterState: (JUMPING)
     moveAlias: s32'CmnActFaultlessPressureAir'
-    moveInput: (INPUT_PRESS_D)
-    moveInput: (INPUT_PRESS_P)
-    moveInput: (INPUT_BOOLEAN_OR)
-    moveInput: (INPUT_PRESS_D)
-    moveInput: (INPUT_PRESS_K)
+   ifNot: Mem(IsStylishMode)
+      moveInput: (INPUT_PRESS_D)
+      moveInput: (INPUT_PRESS_P)
+      moveInput: (INPUT_BOOLEAN_OR)
+      moveInput: (INPUT_PRESS_D)
+      moveInput: (INPUT_PRESS_K)
+    endIf: 
+    else: 
+      moveInput: (INPUT_PRESS_D)
+      moveInput: (INPUT_PRESS_P)
+    endElse: 
     addMoveFlag: (REQUIRES_50_BURST)
     addMoveFlag: (NOT_DRAMA_ASSIST)
     moveHitOrBlockstunCondition: (BLOCKSTUN_OK)
@@ -12947,7 +13525,12 @@ beginSubroutine: s32'cmn_SkillInit'
     moveInput: (INPUT_PRESS_P)
     moveInput: (INPUT_PRESS_K)
     moveInput: (INPUT_PRESS_S)
-    moveInput: (INPUT_PRESS_H)
+    ifNot: Mem(IsStylishMode)
+      moveInput: (INPUT_PRESS_H)
+    endIf: 
+    else: 
+      moveInput: (INPUT_PRESS_D)
+    endElse: 
     addMoveFlag: (BATTLING)
     cpuEstimatePoint: 75
     cpuEstimateInterval: 600
@@ -13314,6 +13897,94 @@ beginSubroutine: s32'cmnAssistResultSpeed'
   physicsYImpulse: Val(40000)
 endSubroutine: 
 
+
+beginSubroutine: s32'cmnStylishRecipeTextAdd'
+  if: Mem(IsStylishMode)
+    ifNot: Mem(FuncArg0)
+      if: Mem(IsPlayer)
+        checkCurrentStateName: (PLAYER), s32'NmlAtk5F'
+        ifNot: Mem(Tmp)
+          checkCurrentStateName: (PLAYER), s32'NmlAtk6F'
+          ifNot: Mem(Tmp)
+            ifNot: Mem(436)
+              checkMoveFlag: 137
+              if: Mem(Tmp)
+                if: Mem(ARendaChain)
+                  stylishRecipeTextAdd: s32'___A'
+                endIf: 
+                if: Mem(BRendaChain)
+                  stylishRecipeTextAdd: s32'___B'
+                endIf: 
+                if: Mem(CRendaChain)
+                  stylishRecipeTextAdd: s32'___C'
+                endIf: 
+                if: Mem(ERendaChain)
+                  stylishRecipeTextAdd: s32'___E'
+                endIf: 
+                ifNot: Mem(ARendaChain)
+                  ifNot: Mem(BRendaChain)
+                    ifNot: Mem(CRendaChain)
+                      ifNot: Mem(ERendaChain)
+                        stylishRecipeTextAdd: s32'___N'
+                      endIf: 
+                    endIf: 
+                  endIf: 
+                endIf: 
+              endIf: 
+            endIf: 
+            else: 
+              if: Mem(ARendaChain)
+                stylishRecipeTextAdd: s32'___A'
+              endIf: 
+              if: Mem(BRendaChain)
+                stylishRecipeTextAdd: s32'___B'
+              endIf: 
+              if: Mem(CRendaChain)
+                stylishRecipeTextAdd: s32'___C'
+              endIf: 
+              if: Mem(ERendaChain)
+                stylishRecipeTextAdd: s32'___E'
+              endIf: 
+              ifNot: Mem(ARendaChain)
+                ifNot: Mem(BRendaChain)
+                  ifNot: Mem(CRendaChain)
+                    ifNot: Mem(ERendaChain)
+                      stylishRecipeTextAdd: s32'___N'
+                    endIf: 
+                  endIf: 
+                endIf: 
+              endIf: 
+            endElse: 
+          endIf: 
+        endIf: 
+      endIf: 
+    endIf: 
+    else: 
+      ifOperationInObject: (IS_EQUAL), (PLAYER), Mem(ARendaChain), Val(1)
+        stylishRecipeTextAdd: s32'___A'
+      endIf: 
+      ifOperationInObject: (IS_EQUAL), (PLAYER), Mem(BRendaChain), Val(1)
+        stylishRecipeTextAdd: s32'___B'
+      endIf: 
+      ifOperationInObject: (IS_EQUAL), (PLAYER), Mem(CRendaChain), Val(1)
+        stylishRecipeTextAdd: s32'___C'
+      endIf: 
+      ifOperationInObject: (IS_EQUAL), (PLAYER), Mem(ERendaChain), Val(1)
+        stylishRecipeTextAdd: s32'___E'
+      endIf: 
+      ifOperationInObject: (IS_NOT_EQUAL), (PLAYER), Mem(ARendaChain), Val(1)
+        ifOperationInObject: (IS_NOT_EQUAL), (PLAYER), Mem(BRendaChain), Val(1)
+          ifOperationInObject: (IS_NOT_EQUAL), (PLAYER), Mem(CRendaChain), Val(1)
+            ifOperationInObject: (IS_NOT_EQUAL), (PLAYER), Mem(ERendaChain), Val(1)
+              stylishRecipeTextAdd: s32'___N'
+            endIf: 
+          endIf: 
+        endIf: 
+      endIf: 
+    endElse: 
+  endIf: 
+endSubroutine: 
+
 beginSubroutine: s32'cmnOnActionBeginPre'
   if: Mem(BattleDoing)
     callSubroutineWithArgs: s32'cmn_changecheck', Val(0), Val(0), Val(0), Val(0)
@@ -13337,6 +14008,12 @@ beginSubroutine: s32'cmnOnActionBeginPre'
   checkMoveFlag: (DEBUG)
   if: Mem(Tmp)
     callSubroutineWithArgs: s32'cmn_FinishCamera_Check', Mem(AdjustmentForScript0), Val(0), Val(0), Val(0)
+  endIf: 
+  storeValue: Mem(436), Val(0)
+  if: Mem(IsStylishMode)
+    if: Mem(437)
+      storeValue: Mem(437), Val(0)
+    endIf: 
   endIf: 
 endSubroutine: 
 
@@ -13403,6 +14080,101 @@ beginSubroutine: s32'cmnOnActionBegin'
     checkCurrentStateName: (SELF), s32'CmnActHajikareAir'
     if: Mem(Tmp)
       deleteMoveForceDisableFlag: 536870912
+    endIf: 
+  endIf: 
+  callSubroutine: s32'cmnStylishRecipeTextAdd'
+  if: Mem(IsStylishMode)
+    checkMoveFlag: 137
+    if: Mem(Tmp)
+      bufferInputReset: 0
+      checkCurrentStateName: (PLAYER), s32'NmlAtk5A'
+      if: Mem(Tmp)
+        bufferInputReset: 1
+      endIf: 
+      checkCurrentStateName: (PLAYER), s32'NmlAtk2A'
+      if: Mem(Tmp)
+        bufferInputReset: 1
+      endIf: 
+      checkCurrentStateName: (PLAYER), s32'NmlAtkAir5A'
+      if: Mem(Tmp)
+        bufferInputReset: 1
+      endIf: 
+      checkCurrentStateName: (PLAYER), s32'NmlAtk5B'
+      if: Mem(Tmp)
+        bufferInputReset: 1
+      endIf: 
+      checkCurrentStateName: (PLAYER), s32'NmlAtk2B'
+      if: Mem(Tmp)
+        bufferInputReset: 1
+      endIf: 
+      checkCurrentStateName: (PLAYER), s32'NmlAtkAir5B'
+      if: Mem(Tmp)
+        bufferInputReset: 1
+      endIf: 
+      checkCurrentStateName: (PLAYER), s32'NmlAtk5CNear'
+      if: Mem(Tmp)
+        bufferInputReset: 1
+      endIf: 
+      checkCurrentStateName: (PLAYER), s32'NmlAtkAir5C'
+      if: Mem(Tmp)
+        bufferInputReset: 1
+      endIf: 
+      checkCurrentStateName: (PLAYER), s32'NmlAtkAir5D'
+      if: Mem(Tmp)
+        bufferInputReset: 1
+      endIf: 
+      checkCurrentStateName: (PLAYER), s32'NmlAtkAir5E'
+      if: Mem(Tmp)
+        bufferInputReset: 1
+      endIf: 
+      ifPlayerCharacter: s16'aba'
+        checkCurrentStateName: (PLAYER), s32'NmlAtk5A_Moroha'
+        if: Mem(Tmp)
+          bufferInputReset: 1
+        endIf: 
+        checkCurrentStateName: (PLAYER), s32'NmlAtk2A_Moroha'
+        if: Mem(Tmp)
+          bufferInputReset: 1
+        endIf: 
+        checkCurrentStateName: (PLAYER), s32'NmlAtkAir5A_Moroha'
+        if: Mem(Tmp)
+          bufferInputReset: 1
+        endIf: 
+        checkCurrentStateName: (PLAYER), s32'NmlAtk5B_Moroha'
+        if: Mem(Tmp)
+          bufferInputReset: 1
+        endIf: 
+        checkCurrentStateName: (PLAYER), s32'NmlAtk2B_Moroha'
+        if: Mem(Tmp)
+          bufferInputReset: 1
+        endIf: 
+        checkCurrentStateName: (PLAYER), s32'NmlAtkAir5B_Moroha'
+        if: Mem(Tmp)
+          bufferInputReset: 1
+        endIf: 
+        checkCurrentStateName: (PLAYER), s32'NmlAtk5CNear_Moroha'
+        if: Mem(Tmp)
+          bufferInputReset: 1
+        endIf: 
+        checkCurrentStateName: (PLAYER), s32'NmlAtkAir5C_Moroha'
+        if: Mem(Tmp)
+          bufferInputReset: 1
+        endIf: 
+        checkCurrentStateName: (PLAYER), s32'NmlAtkAir5D_Moroha'
+        if: Mem(Tmp)
+          bufferInputReset: 1
+        endIf: 
+        checkCurrentStateName: (PLAYER), s32'NmlAtkAir5E_Moroha'
+        if: Mem(Tmp)
+          bufferInputReset: 1
+        endIf: 
+      endIf: 
+      ifPlayerCharacter: s16'leo'
+        checkCurrentStateName: (PLAYER), s32'Semuke5B'
+        if: Mem(Tmp)
+          bufferInputReset: 1
+        endIf: 
+      endIf: 
     endIf: 
   endIf: 
 endSubroutine: 
@@ -13526,7 +14298,10 @@ beginSubroutine: s32'cmnOnFrameStep'
       ifOperation: (IS_LESSER), Mem(TensionBalance), Val(25000)
         addTensionBalance: 0, 50
       endIf: 
-      modifyBurstGauge: 12
+      modifyBurstGaugeScaled: 12
+      if: Mem(IsTo3)
+        modifyBurstGaugeScaled: 12
+      endIf: 
     endIf: 
   endIf: 
   if: Mem(CmnCharaReg9)
@@ -14146,6 +14921,7 @@ beginSubroutine: s32'cmn_AtkLv0'
   else: 
     callSubroutineWithArgs: s32'cmn_SameAttack', Val(1), Val(0), Val(0), Val(0)
   endElse: 
+  callSubroutine: s32'cmnStylishRecipeTextAdd'
 endSubroutine: 
 
 beginSubroutine: s32'cmn_AtkLv1'
@@ -14211,6 +14987,7 @@ beginSubroutine: s32'cmn_AtkLv1'
   else: 
     callSubroutineWithArgs: s32'cmn_SameAttack', Val(1), Val(0), Val(0), Val(0)
   endElse: 
+  callSubroutine: s32'cmnStylishRecipeTextAdd'
 endSubroutine: 
 
 beginSubroutine: s32'cmn_AtkLv2'
@@ -14276,6 +15053,7 @@ beginSubroutine: s32'cmn_AtkLv2'
   else: 
     callSubroutineWithArgs: s32'cmn_SameAttack', Val(1), Val(0), Val(0), Val(0)
   endElse: 
+  callSubroutine: s32'cmnStylishRecipeTextAdd'
 endSubroutine: 
 
 beginSubroutine: s32'cmn_AtkLv3'
@@ -14341,6 +15119,7 @@ beginSubroutine: s32'cmn_AtkLv3'
   else: 
     callSubroutineWithArgs: s32'cmn_SameAttack', Val(1), Val(0), Val(0), Val(0)
   endElse: 
+  callSubroutine: s32'cmnStylishRecipeTextAdd'
 endSubroutine: 
 
 beginSubroutine: s32'cmn_AtkLv4'
@@ -14406,6 +15185,7 @@ beginSubroutine: s32'cmn_AtkLv4'
   else: 
     callSubroutineWithArgs: s32'cmn_SameAttack', Val(1), Val(0), Val(0), Val(0)
   endElse: 
+  callSubroutine: s32'cmnStylishRecipeTextAdd'
 endSubroutine: 
 
 beginSubroutine: s32'cmn_FriendAtk'
@@ -15198,6 +15978,9 @@ beginSubroutine: s32'cmn_AttackEnd'
         endIf: 
       endIf: 
     endIf: 
+  endIf: 
+  if: Mem(IsStylishMode)
+    stylishComboSlotClearAll: 
   endIf: 
 endSubroutine: 
 
@@ -16173,7 +16956,12 @@ beginSubroutine: s32'cmnAirFDash'
     createObject: s32'luc_step_mahojin', (EX_POINT_F)
   endIf: 
   else: 
-    createObject: s32'cmn_Step_mahojin', (EX_POINT_F)
+    ifPlayerCharacter: s16'kao'
+      createObject: s32'kao_step_mahojin', (EX_POINT_F)
+    endIf: 
+    else: 
+      createObject: s32'cmn_Step_mahojin', (EX_POINT_F)
+    endElse: 
   endElse: 
   setCommonActionMark: 1
   senkoInputNormal: 6
@@ -16437,11 +17225,17 @@ beginSubroutine: s32'cmnthrow_land_timer'
     enableWhiffCancel: 1
     addWhiffCancelOption: s32'FaultlessPressureLand'
     addWhiffCancelOption: s32'FaultlessPressureAir'
+    if: Mem(IsStylishMode)
+      Unknown1372: 1
+    endIf: 
   endIf: 
   upon: (IDLING)
     ifOperation: (IS_EQUAL), Mem(ActionTime), Val(3)
       enableBurst: 0
       enableWhiffCancel: 0
+      if: Mem(IsStylishMode)
+        Unknown1372: 0
+      endIf: 
     endIf: 
     ifOperation: (IS_EQUAL), Mem(ActionTime), Val(39)
       clearRegisteredUponCode: (IDLING)
@@ -17257,11 +18051,90 @@ beginSubroutine: s32'cmnMutekiRC'
   else: 
     doNotBeginCancel: 1
   endElse: 
+ifNot: Mem(FuncArg1)
+    if: Mem(IsStylishMode)
+      ifNot: Mem(437)
+        checkMoveFlag: (ENEMY_IN_HITSTUN)
+        ifNot: Mem(Tmp)
+          modifyBurstGauge: -3750
+        endIf: 
+        else: 
+          callSubroutineWithArgs: s32'cmn_HajikareCheck', Val(1), Val(0), Val(0), Val(0)
+          if: Mem(ReturnValue)
+            modifyBurstGauge: -3750
+          endIf: 
+        endElse: 
+        checkMoveFlag: (ENEMY_IN_HITSTUN)
+        ifNot: Mem(Tmp)
+          checkCurrentStateName: (To3_ENEMY_MAIN_PLAYER), s32'CmnActBurst'
+          ifNot: Mem(Tmp)
+            createObject: s32'cmnMutekiPenalty', (PLAYER)
+          endIf: 
+          else: 
+            ifNotInObject: (To3_ENEMY_MAIN_PLAYER), Mem(ActReg4)
+              createObject: s32'cmnMutekiPenalty', (PLAYER)
+            endIf: 
+          endElse: 
+        endIf: 
+        else: 
+          callSubroutineWithArgs: s32'cmn_HajikareCheck', Val(1), Val(0), Val(0), Val(0)
+          if: Mem(ReturnValue)
+            createObject: s32'cmnMutekiPenalty', (PLAYER)
+          endIf: 
+        endElse: 
+      endIf: 
+      storeValue: Mem(437), Val(1)
+    endIf: 
+  endIf: 
 endSubroutine: 
 
 beginSubroutine: s32'cmnMutekiRC_Ultimate'
   enableRomanCancelMove: 0
+  ifNot: Mem(FuncArg1)
+    if: Mem(IsStylishMode)
+      checkMoveFlag: (ENEMY_IN_HITSTUN)
+      ifNot: Mem(Tmp)
+        modifyBurstGauge: -3750
+      endIf: 
+      else: 
+        callSubroutineWithArgs: s32'cmn_HajikareCheck', Val(1), Val(0), Val(0), Val(0)
+        if: Mem(ReturnValue)
+          modifyBurstGauge: -3750
+        endIf: 
+      endElse: 
+      checkMoveFlag: (ENEMY_IN_HITSTUN)
+      ifNot: Mem(Tmp)
+        checkCurrentStateName: (To3_ENEMY_MAIN_PLAYER), s32'CmnActBurst'
+        ifNot: Mem(Tmp)
+          createObject: s32'cmnMutekiPenalty', (PLAYER)
+        endIf: 
+        else: 
+          ifNotInObject: (To3_ENEMY_MAIN_PLAYER), Mem(ActReg4)
+            createObject: s32'cmnMutekiPenalty', (PLAYER)
+          endIf: 
+        endElse: 
+      endIf: 
+      else: 
+        callSubroutineWithArgs: s32'cmn_HajikareCheck', Val(1), Val(0), Val(0), Val(0)
+        if: Mem(ReturnValue)
+          createObject: s32'cmnMutekiPenalty', (PLAYER)
+        endIf: 
+      endElse: 
+    endIf: 
+  endIf: 
 endSubroutine: 
+
+beginState: s32'cmnMutekiPenalty'
+  upon: (IMMEDIATE)
+    ignoreSlowdown: 1
+    setLinkObjectDestroyOnStateChange: 3
+    upon: (BEFORE_EXIT)
+      tensionCooldown: 120
+      burstCooldown: 120
+    endUpon: 
+  endUpon: 
+  sprite: s32'null', 2147483647
+endState: 
 
 beginSubroutine: s32'cmn_DustAttack'
   createObject: s32'cmn_Dust_alarm', (PLAYER)
@@ -18135,7 +19008,12 @@ beginSubroutine: s32'cmn_Dust_HomingJump_Attack'
       endIf: 
       checkCurrentStateEntryName: s32'NmlAtkAir5B'
       if: Mem(Tmp)
-        addGatlingOption: s32'DustFinish_B'
+        ifNot: Mem(IsStylishMode)
+          addGatlingOption: s32'DustFinish_B'
+        endIf: 
+        else: 
+          addGatlingOption: s32'DustFinish_A'
+        endElse: 
         ifOperation: (IS_EQUAL), Mem(CmnCharaActReg3), Val(0)
           storeValue: Mem(CmnCharaActReg3), Val(12500)
         endIf: 
@@ -18148,7 +19026,12 @@ beginSubroutine: s32'cmn_Dust_HomingJump_Attack'
       endIf: 
       checkCurrentStateEntryName: s32'NmlAtkAir5C'
       if: Mem(Tmp)
-        addGatlingOption: s32'DustFinish_C'
+        ifNot: Mem(IsStylishMode)
+          addGatlingOption: s32'DustFinish_C'
+        endIf: 
+        else: 
+          addGatlingOption: s32'DustFinish_B'
+        endElse: 
         ifOperation: (IS_EQUAL), Mem(CmnCharaActReg3), Val(0)
           storeValue: Mem(CmnCharaActReg3), Val(15000)
         endIf: 
@@ -18161,7 +19044,12 @@ beginSubroutine: s32'cmn_Dust_HomingJump_Attack'
       endIf: 
       checkCurrentStateEntryName: s32'NmlAtkAir5D'
       if: Mem(Tmp)
-        addGatlingOption: s32'DustFinish_D'
+        ifNot: Mem(IsStylishMode)
+          addGatlingOption: s32'DustFinish_D'
+        endIf: 
+        else: 
+          addGatlingOption: s32'DustFinish_C'
+        endElse: 
         ifOperation: (IS_EQUAL), Mem(CmnCharaActReg3), Val(0)
           storeValue: Mem(CmnCharaActReg3), Val(17500)
         endIf: 
@@ -18219,8 +19107,8 @@ endSubroutine:
 
 beginSubroutine: s32'cmn_Dust_Finish'
   callSubroutine: s32'cmn_AtkLv4'
-  damage: Val(60)
-  minimumDamagePercent: 50
+  damage: Val(50)
+  minimumDamagePercent: 25
   hitAirPushbackX: Val(0)
   hitAirPushbackY: Val(0)
   hitGravity: Val(0)
@@ -18448,6 +19336,7 @@ beginSubroutine: s32'cmn_Dust_Finish_Master'
   invulnForce: 1
   enableRomanCancelMove: 0
   pauseTimer: 1
+  setNoCollision: 0
   storeValue: Mem(CmnCharaReg19), Val(0)
   storeValue: Mem(CmnCharaReg20), Val(0)
   storeValue: Mem(CmnCharaReg21), Val(0)
@@ -19542,13 +20431,22 @@ beginSubroutine: s32'cmnAtkTemplNage_Base'
   checkCurrentStateName: (PLAYER), s32'ThrowExe'
   if: Mem(Tmp)
     missionName: s32'NmlAtkThrow'
+    callSubroutineWithArgs: s32'cmnStylishRecipeTextAdd', Val(1), Val(0), Val(0), Val(0)
   endIf: 
   checkCurrentStateName: (PLAYER), s32'AirThrowExe'
   if: Mem(Tmp)
     missionName: s32'NmlAtkAirThrow'
+    callSubroutineWithArgs: s32'cmnStylishRecipeTextAdd', Val(1), Val(0), Val(0), Val(0)
   endIf: 
   callSubroutineWithArgs: s32'cmn_changecheck', Val(2), Val(0), Val(0), Val(0)
   pushCollisionOnPlayersOnly: 1
+  checkCurrentStateName: (PLAYER), s32'ThrowExe'
+  ifNot: Mem(Tmp)
+    checkCurrentStateName: (PLAYER), s32'AirThrowExe'
+    ifNot: Mem(Tmp)
+      storeValue: Mem(436), Val(1)
+    endIf: 
+  endIf: 
 endSubroutine: 
 
 beginSubroutine: s32'cmnAtkTemplNage_LandBase'
@@ -19638,6 +20536,7 @@ beginSubroutine: s32'cmnAtkTemplDagekiLock'
   counterHitType: (NO_COUNTER)
   callSubroutineWithArgs: s32'cmn_dll_Damage', Val(0), Val(0), Val(0), Val(0)
   callSubroutineWithArgs: s32'cmn_changecheck', Val(2), Val(0), Val(0), Val(0)
+  storeValue: Mem(436), Val(1)
 endSubroutine: 
 
 beginSubroutine: s32'cmn_vsJKO_ElysionDriver'
@@ -20412,7 +21311,7 @@ beginSubroutine: s32'cmnOnWSBCalc'
     endRunOnObject: 
   endIf: 
   runOnObject: (To3_ENEMY_MAIN_PLAYER)
-    estimateWallBreakDamage: (To3_ENEMY_MAIN_PLAYER), Val(50), Val(75)
+    estimateWallBreakDamage: (To3_ENEMY_MAIN_PLAYER), Val(30), Val(50)
   endRunOnObject: 
   if: Mem(IsDeadWSBEstimateDmg)
     runOnObject: (To3_ENEMY_MAIN_PLAYER)
@@ -30473,8 +31372,16 @@ beginState: s32'cmn_BurstObjGoldHontai'
     setForcedProration: 25
     attackMultiHit: 1
     disableWallBreak: 1
-    hitAirPushbackX: Val(40000)
+    callSubroutine: s32'cmn_fuwafuwafuwa'
+    airHitEffect: (AIR_FACE_UP)
+    hitAirPushbackX: Val(55000)
+    hitAirPushbackXOverTime: Val(95), Val(6), Val(12)
     hitAirPushbackY: Val(20000)
+    hitAirPushbackYOverTime: Val(80), Val(4), Val(12)
+    hitGravity: Val(2500)
+    hitGravityOverTime: Val(200), Val(4), Val(12)
+    rollDuration: 1
+    enemyHitstopAddition: 0, -7, -7
     whiffIfCombo: 1
     nextHitActionName: s32'CmnNeutral'
     atkSystemSkill01: 1
@@ -33022,6 +33929,7 @@ beginState: s32'cmn_Afro_Timer'
     endUpon: 
     upon: (SIGNAL0)
       storeValue: Mem(ActReg5), Val(0)
+      storeValue: Mem(ActReg1), Val(0)
     endUpon: 
     upon: (BEFORE_EXIT)
       storeValueFromObject: (PLAYER), Mem(Afro), (SELF), Val(0)
@@ -34748,6 +35656,16 @@ beginSubroutine: s32'cmn_dll_Damage'
       ifOperation: (IS_EQUAL), Mem(FuncArg0), Val(20)
         runOnObject: (To3_ENEMY_MAIN_PLAYER)
           storeValue: Mem(CmnCharaReg24), Val(20)
+        endRunOnObject: 
+      endIf: 
+      ifOperation: (IS_EQUAL), Mem(FuncArg0), Val(21)
+        runOnObject: (To3_ENEMY_MAIN_PLAYER)
+          storeValue: Mem(CmnCharaReg24), Val(21)
+        endRunOnObject: 
+      endIf: 
+      ifOperation: (IS_EQUAL), Mem(FuncArg0), Val(22)
+        runOnObject: (To3_ENEMY_MAIN_PLAYER)
+          storeValue: Mem(CmnCharaReg24), Val(22)
         endRunOnObject: 
       endIf: 
     endIf: 
@@ -43736,6 +44654,563 @@ beginSubroutine: s32'cmn_TO3CPUEstimate'
           endIf: 
         endIf: 
       endElse: 
+    endIf: 
+  endIf: 
+endSubroutine: 
+
+beginSubroutine: s32'cmn_Stylish_Input'
+  ifNot: Mem(FuncArg1)
+  endIf: 
+  checkCurrentStateName: (PLAYER), s32'NmlAtk5CNear'
+  if: Mem(Tmp)
+    moveInput: (INPUT_DISALLOW_DOWN)
+  endIf: 
+  ifPlayerCharacter: s16'aba'
+    checkCurrentStateName: (PLAYER), s32'NmlAtk5CNear_Moroha'
+    if: Mem(Tmp)
+      moveInput: (INPUT_DISALLOW_DOWN)
+    endIf: 
+  endIf: 
+  movePriority: 20
+  ifOperation: (IS_EQUAL), Mem(FuncArg0), Val(0)
+    moveInput: (INPUT_PRESS_P)
+    moveRequestActionFlag: 536870912
+  endIf: 
+  ifOperation: (IS_EQUAL), Mem(FuncArg0), Val(1)
+    moveInput: (INPUT_PRESS_K)
+    moveRequestActionFlag: 1073741824
+  endIf: 
+  ifOperation: (IS_EQUAL), Mem(FuncArg0), Val(2)
+    moveInput: (INPUT_PRESS_S)
+    moveRequestActionFlag: -2147483648
+  endIf: 
+  ifOperation: (IS_EQUAL), Mem(FuncArg0), Val(3)
+    moveInput: (INPUT_PRESS_D)
+    moveRequestActionFlag: 524288
+  endIf: 
+  ifNot: Mem(FuncArg3)
+    if: Mem(CmnCharaReg5)
+      stylishInitComboSlot: 
+    endIf: 
+  endIf: 
+endSubroutine: 
+
+beginSubroutine: s32'cmn_Stylish_CheckInputEx'
+  ifOperation: (IS_EQUAL), Mem(FuncArg0), Val(0)
+    ifOperation: (IS_EQUAL), Mem(FuncArg1), Val(0)
+      checkInput: (INPUT_PRESS_H)
+      if: Mem(ARendaChain)
+        checkInput: (INPUT_PRESS_P)
+        if: Mem(Tmp)
+        endIf: 
+        else: 
+          checkInput: (INPUT_PRESS_H)
+        endElse: 
+      endIf: 
+      if: Mem(BRendaChain)
+        checkInput: (INPUT_PRESS_K)
+        if: Mem(Tmp)
+        endIf: 
+        else: 
+          checkInput: (INPUT_PRESS_H)
+        endElse: 
+      endIf: 
+      if: Mem(CRendaChain)
+        checkInput: (INPUT_PRESS_S)
+        if: Mem(Tmp)
+        endIf: 
+        else: 
+          checkInput: (INPUT_PRESS_H)
+        endElse: 
+      endIf: 
+      if: Mem(ERendaChain)
+        checkInput: (INPUT_PRESS_D)
+        if: Mem(Tmp)
+        endIf: 
+        else: 
+          checkInput: (INPUT_PRESS_H)
+        endElse: 
+      endIf: 
+      returnValue: 2, 0
+    endIf: 
+    ifOperation: (IS_EQUAL), Mem(FuncArg1), Val(1)
+      checkInput: (INPUT_PRESS_P)
+      if: Mem(ARendaChain)
+        checkInput: (INPUT_PRESS_P)
+        if: Mem(Tmp)
+        endIf: 
+        else: 
+          checkInput: (INPUT_PRESS_P)
+        endElse: 
+      endIf: 
+      if: Mem(BRendaChain)
+        checkInput: (INPUT_PRESS_K)
+        if: Mem(Tmp)
+        endIf: 
+        else: 
+          checkInput: (INPUT_PRESS_P)
+        endElse: 
+      endIf: 
+      if: Mem(CRendaChain)
+        checkInput: (INPUT_PRESS_S)
+        if: Mem(Tmp)
+        endIf: 
+        else: 
+          checkInput: (INPUT_PRESS_P)
+        endElse: 
+      endIf: 
+      if: Mem(ERendaChain)
+        checkInput: (INPUT_PRESS_D)
+        if: Mem(Tmp)
+        endIf: 
+        else: 
+          checkInput: (INPUT_PRESS_P)
+        endElse: 
+      endIf: 
+      returnValue: 2, 0
+    endIf: 
+    ifOperation: (IS_EQUAL), Mem(FuncArg1), Val(2)
+      checkInput: (INPUT_PRESS_K)
+      if: Mem(ARendaChain)
+        checkInput: (INPUT_PRESS_P)
+        if: Mem(Tmp)
+        endIf: 
+        else: 
+          checkInput: (INPUT_PRESS_K)
+        endElse: 
+      endIf: 
+      if: Mem(BRendaChain)
+        checkInput: (INPUT_PRESS_K)
+        if: Mem(Tmp)
+        endIf: 
+        else: 
+          checkInput: (INPUT_PRESS_K)
+        endElse: 
+      endIf: 
+      if: Mem(CRendaChain)
+        checkInput: (INPUT_PRESS_S)
+        if: Mem(Tmp)
+        endIf: 
+        else: 
+          checkInput: (INPUT_PRESS_K)
+        endElse: 
+      endIf: 
+      if: Mem(ERendaChain)
+        checkInput: (INPUT_PRESS_D)
+        if: Mem(Tmp)
+        endIf: 
+        else: 
+          checkInput: (INPUT_PRESS_K)
+        endElse: 
+      endIf: 
+      returnValue: 2, 0
+    endIf: 
+    ifOperation: (IS_EQUAL), Mem(FuncArg1), Val(3)
+      checkInput: (INPUT_PRESS_S)
+      if: Mem(ARendaChain)
+        checkInput: (INPUT_PRESS_P)
+        if: Mem(Tmp)
+        endIf: 
+        else: 
+          checkInput: (INPUT_PRESS_S)
+        endElse: 
+      endIf: 
+      if: Mem(BRendaChain)
+        checkInput: (INPUT_PRESS_K)
+        if: Mem(Tmp)
+        endIf: 
+        else: 
+          checkInput: (INPUT_PRESS_S)
+        endElse: 
+      endIf: 
+      if: Mem(CRendaChain)
+        checkInput: (INPUT_PRESS_S)
+        if: Mem(Tmp)
+        endIf: 
+        else: 
+          checkInput: (INPUT_PRESS_S)
+        endElse: 
+      endIf: 
+      if: Mem(ERendaChain)
+        checkInput: (INPUT_PRESS_D)
+        if: Mem(Tmp)
+        endIf: 
+        else: 
+          checkInput: (INPUT_PRESS_S)
+        endElse: 
+      endIf: 
+      returnValue: 2, 0
+    endIf: 
+    ifOperation: (IS_EQUAL), Mem(FuncArg1), Val(4)
+      checkInput: (INPUT_PRESS_D)
+      if: Mem(ARendaChain)
+        checkInput: (INPUT_PRESS_P)
+        if: Mem(Tmp)
+        endIf: 
+        else: 
+          checkInput: (INPUT_PRESS_D)
+        endElse: 
+      endIf: 
+      if: Mem(BRendaChain)
+        checkInput: (INPUT_PRESS_K)
+        if: Mem(Tmp)
+        endIf: 
+        else: 
+          checkInput: (INPUT_PRESS_D)
+        endElse: 
+      endIf: 
+      if: Mem(CRendaChain)
+        checkInput: (INPUT_PRESS_S)
+        if: Mem(Tmp)
+        endIf: 
+        else: 
+          checkInput: (INPUT_PRESS_D)
+        endElse: 
+      endIf: 
+      if: Mem(ERendaChain)
+        checkInput: (INPUT_PRESS_D)
+        if: Mem(Tmp)
+        endIf: 
+        else: 
+          checkInput: (INPUT_PRESS_D)
+        endElse: 
+      endIf: 
+      returnValue: 2, 0
+    endIf: 
+  endIf: 
+  ifOperation: (IS_EQUAL), Mem(FuncArg0), Val(1)
+    ifOperation: (IS_EQUAL), Mem(FuncArg1), Val(0)
+      checkInput: (INPUT_HOLD_H)
+      if: Mem(ARendaChain)
+        checkInput: (INPUT_HOLD_P)
+        if: Mem(Tmp)
+        endIf: 
+        else: 
+          checkInput: (INPUT_HOLD_H)
+        endElse: 
+      endIf: 
+      if: Mem(BRendaChain)
+        checkInput: (INPUT_HOLD_K)
+        if: Mem(Tmp)
+        endIf: 
+        else: 
+          checkInput: (INPUT_HOLD_H)
+        endElse: 
+      endIf: 
+      if: Mem(CRendaChain)
+        checkInput: (INPUT_HOLD_S)
+        if: Mem(Tmp)
+        endIf: 
+        else: 
+          checkInput: (INPUT_HOLD_H)
+        endElse: 
+      endIf: 
+      if: Mem(ERendaChain)
+        checkInput: (INPUT_HOLD_D)
+        if: Mem(Tmp)
+        endIf: 
+        else: 
+          checkInput: (INPUT_HOLD_H)
+        endElse: 
+      endIf: 
+      returnValue: 2, 0
+    endIf: 
+    ifOperation: (IS_EQUAL), Mem(FuncArg1), Val(1)
+      checkInput: (INPUT_HOLD_P)
+      if: Mem(ARendaChain)
+        checkInput: (INPUT_HOLD_P)
+        if: Mem(Tmp)
+        endIf: 
+        else: 
+          checkInput: (INPUT_HOLD_P)
+        endElse: 
+      endIf: 
+      if: Mem(BRendaChain)
+        checkInput: (INPUT_HOLD_K)
+        if: Mem(Tmp)
+        endIf: 
+        else: 
+          checkInput: (INPUT_HOLD_P)
+        endElse: 
+      endIf: 
+      if: Mem(CRendaChain)
+        checkInput: (INPUT_HOLD_S)
+        if: Mem(Tmp)
+        endIf: 
+        else: 
+          checkInput: (INPUT_HOLD_P)
+        endElse: 
+      endIf: 
+      if: Mem(ERendaChain)
+        checkInput: (INPUT_HOLD_D)
+        if: Mem(Tmp)
+        endIf: 
+        else: 
+          checkInput: (INPUT_HOLD_P)
+        endElse: 
+      endIf: 
+      returnValue: 2, 0
+    endIf: 
+    ifOperation: (IS_EQUAL), Mem(FuncArg1), Val(2)
+      checkInput: (INPUT_HOLD_K)
+      if: Mem(ARendaChain)
+        checkInput: (INPUT_HOLD_P)
+        if: Mem(Tmp)
+        endIf: 
+        else: 
+          checkInput: (INPUT_HOLD_K)
+        endElse: 
+      endIf: 
+      if: Mem(BRendaChain)
+        checkInput: (INPUT_HOLD_K)
+        if: Mem(Tmp)
+        endIf: 
+        else: 
+          checkInput: (INPUT_HOLD_K)
+        endElse: 
+      endIf: 
+      if: Mem(CRendaChain)
+        checkInput: (INPUT_HOLD_S)
+        if: Mem(Tmp)
+        endIf: 
+        else: 
+          checkInput: (INPUT_HOLD_K)
+        endElse: 
+      endIf: 
+      if: Mem(ERendaChain)
+        checkInput: (INPUT_HOLD_D)
+        if: Mem(Tmp)
+        endIf: 
+        else: 
+          checkInput: (INPUT_HOLD_K)
+        endElse: 
+      endIf: 
+      returnValue: 2, 0
+    endIf: 
+    ifOperation: (IS_EQUAL), Mem(FuncArg1), Val(3)
+      checkInput: (INPUT_HOLD_S)
+      if: Mem(ARendaChain)
+        checkInput: (INPUT_HOLD_P)
+        if: Mem(Tmp)
+        endIf: 
+        else: 
+          checkInput: (INPUT_HOLD_S)
+        endElse: 
+      endIf: 
+      if: Mem(BRendaChain)
+        checkInput: (INPUT_HOLD_K)
+        if: Mem(Tmp)
+        endIf: 
+        else: 
+          checkInput: (INPUT_HOLD_S)
+        endElse: 
+      endIf: 
+      if: Mem(CRendaChain)
+        checkInput: (INPUT_HOLD_S)
+        if: Mem(Tmp)
+        endIf: 
+        else: 
+          checkInput: (INPUT_HOLD_S)
+        endElse: 
+      endIf: 
+      if: Mem(ERendaChain)
+        checkInput: (INPUT_HOLD_D)
+        if: Mem(Tmp)
+        endIf: 
+        else: 
+          checkInput: (INPUT_HOLD_S)
+        endElse: 
+      endIf: 
+      returnValue: 2, 0
+    endIf: 
+    ifOperation: (IS_EQUAL), Mem(FuncArg1), Val(4)
+      checkInput: (INPUT_HOLD_D)
+      if: Mem(ARendaChain)
+        checkInput: (INPUT_HOLD_P)
+        if: Mem(Tmp)
+        endIf: 
+        else: 
+          checkInput: (INPUT_HOLD_D)
+        endElse: 
+      endIf: 
+      if: Mem(BRendaChain)
+        checkInput: (INPUT_HOLD_K)
+        if: Mem(Tmp)
+        endIf: 
+        else: 
+          checkInput: (INPUT_HOLD_D)
+        endElse: 
+      endIf: 
+      if: Mem(CRendaChain)
+        checkInput: (INPUT_HOLD_S)
+        if: Mem(Tmp)
+        endIf: 
+        else: 
+          checkInput: (INPUT_HOLD_D)
+        endElse: 
+      endIf: 
+      if: Mem(ERendaChain)
+        checkInput: (INPUT_HOLD_D)
+        if: Mem(Tmp)
+        endIf: 
+        else: 
+          checkInput: (INPUT_HOLD_D)
+        endElse: 
+      endIf: 
+      returnValue: 2, 0
+    endIf: 
+  endIf: 
+endSubroutine: 
+
+beginSubroutine: s32'cmn_Stylish_CheckInputEx_2'
+  ifOperation: (IS_EQUAL), Mem(FuncArg0), Val(0)
+    checkInput: (INPUT_PRESS_H)
+    if: Mem(ARendaChain)
+      checkInput: (INPUT_PRESS_P)
+      if: Mem(Tmp)
+      endIf: 
+      else: 
+        checkInput: (INPUT_ANY_DOWN)
+        if: Mem(Tmp)
+          checkInput: (INPUT_PRESS_H)
+        endIf: 
+      endElse: 
+    endIf: 
+    if: Mem(BRendaChain)
+      checkInput: (INPUT_PRESS_K)
+      if: Mem(Tmp)
+      endIf: 
+      else: 
+        checkInput: (INPUT_ANY_DOWN)
+        if: Mem(Tmp)
+          checkInput: (INPUT_PRESS_H)
+        endIf: 
+      endElse: 
+    endIf: 
+    if: Mem(CRendaChain)
+      checkInput: (INPUT_PRESS_S)
+      if: Mem(Tmp)
+      endIf: 
+      else: 
+        checkInput: (INPUT_ANY_DOWN)
+        if: Mem(Tmp)
+          checkInput: (INPUT_PRESS_H)
+        endIf: 
+      endElse: 
+    endIf: 
+    if: Mem(ERendaChain)
+      checkInput: (INPUT_PRESS_D)
+      if: Mem(Tmp)
+      endIf: 
+      else: 
+        checkInput: (INPUT_ANY_DOWN)
+        if: Mem(Tmp)
+          checkInput: (INPUT_PRESS_H)
+        endIf: 
+      endElse: 
+    endIf: 
+    returnValue: 2, 0
+  endIf: 
+  ifOperation: (IS_EQUAL), Mem(FuncArg0), Val(1)
+    checkInput: (INPUT_HOLD_H)
+    if: Mem(ARendaChain)
+      checkInput: (INPUT_HOLD_P)
+      if: Mem(Tmp)
+      endIf: 
+      else: 
+        checkInput: (INPUT_ANY_DOWN)
+        if: Mem(Tmp)
+          checkInput: (INPUT_HOLD_H)
+        endIf: 
+      endElse: 
+    endIf: 
+    if: Mem(BRendaChain)
+      checkInput: (INPUT_HOLD_K)
+      if: Mem(Tmp)
+      endIf: 
+      else: 
+        checkInput: (INPUT_ANY_DOWN)
+        if: Mem(Tmp)
+          checkInput: (INPUT_HOLD_H)
+        endIf: 
+      endElse: 
+    endIf: 
+    if: Mem(CRendaChain)
+      checkInput: (INPUT_HOLD_S)
+      if: Mem(Tmp)
+      endIf: 
+      else: 
+        checkInput: (INPUT_ANY_DOWN)
+        if: Mem(Tmp)
+          checkInput: (INPUT_HOLD_H)
+        endIf: 
+      endElse: 
+    endIf: 
+    if: Mem(ERendaChain)
+      checkInput: (INPUT_HOLD_D)
+      if: Mem(Tmp)
+      endIf: 
+      else: 
+        checkInput: (INPUT_ANY_DOWN)
+        if: Mem(Tmp)
+          checkInput: (INPUT_HOLD_H)
+        endIf: 
+      endElse: 
+    endIf: 
+    returnValue: 2, 0
+  endIf: 
+endSubroutine: 
+
+beginSubroutine: s32'cmn_Stylish_8ELM'
+  moveInput: (INPUT_NOT_8_ELM)
+endSubroutine: 
+
+beginSubroutine: s32'cmn_Stylish_Command'
+  ifOperation: (IS_EQUAL), Mem(FuncArg0), Val(1)
+    moveInput: (INPUT_PRESS_H)
+  endIf: 
+  ifOperation: (IS_EQUAL), Mem(FuncArg0), Val(2)
+    moveInput: (INPUT_PRESS_H)
+    moveInput: (INPUT_PRESS_P)
+  endIf: 
+  ifOperation: (IS_EQUAL), Mem(FuncArg0), Val(3)
+    moveInput: (INPUT_PRESS_H)
+    moveInput: (INPUT_PRESS_K)
+  endIf: 
+  ifOperation: (IS_EQUAL), Mem(FuncArg0), Val(4)
+    moveInput: (INPUT_PRESS_H)
+    moveInput: (INPUT_PRESS_S)
+  endIf: 
+  ifOperation: (IS_EQUAL), Mem(FuncArg1), Val(1)
+    movePriority: 40
+    ifOperation: (IS_EQUAL), Mem(FuncArg3), Val(1)
+      moveInput: (INPUT_ANY_FORWARD)
+      moveInput: (INPUT_PRESS_H)
+      moveInput: (INPUT_PRESS_D)
+      moveInput: (INPUT_BOOLEAN_OR)
+      moveInput: (INPUT_5)
+      moveInput: (INPUT_PRESS_H)
+      moveInput: (INPUT_PRESS_D)
+    endIf: 
+    ifOperation: (IS_EQUAL), Mem(FuncArg3), Val(5)
+      moveInput: (INPUT_5)
+      moveInput: (INPUT_PRESS_H)
+      moveInput: (INPUT_PRESS_D)
+    endIf: 
+    ifOperation: (IS_EQUAL), Mem(FuncArg3), Val(6)
+      moveInput: (INPUT_ANY_FORWARD)
+      moveInput: (INPUT_PRESS_H)
+      moveInput: (INPUT_PRESS_D)
+    endIf: 
+    ifOperation: (IS_EQUAL), Mem(FuncArg3), Val(2)
+      moveInput: (INPUT_ANY_DOWN)
+      moveInput: (INPUT_PRESS_H)
+      moveInput: (INPUT_PRESS_D)
+    endIf: 
+    ifOperation: (IS_EQUAL), Mem(FuncArg3), Val(4)
+      moveInput: (INPUT_ANY_BACK)
+      moveInput: (INPUT_PRESS_H)
+      moveInput: (INPUT_PRESS_D)
     endIf: 
   endIf: 
 endSubroutine: 

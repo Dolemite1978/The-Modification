@@ -829,7 +829,7 @@ beginSubroutine: s32'RoundInit'
   airBDashNoAttackTime: 5
   doubleJumpCount: 1
   airDashCount: 1
-  defence: -16
+  defence: -14
   guts: 3
   guardBalanceDefence: 32
   guardBalanceTension: 120
@@ -1430,41 +1430,49 @@ beginSubroutine: s32'RoundInit'
   registerMove: s32'CmnFAirJump'
   registerMove: s32'MistFiner_FWalk'
   registerMove: s32'MistFiner_BWalk'
-  registerMove: s32'MistFiner_Attack_C'
-  registerMove: s32'AirMistFiner_Attack_C'
-  registerMove: s32'MistFiner_Attack_B'
-  registerMove: s32'AirMistFiner_Attack_B'
-  registerMove: s32'MistFiner_Attack_A'
-  registerMove: s32'AirMistFiner_Attack_A'
-  registerMove: s32'MistFiner_Cancel_D'
-  registerMove: s32'AirMistFiner_Cancel_D'
-  registerMove: s32'Zweihander_Land_Add'
-  registerMove: s32'MistFiner_Cancel_E'
-  registerMove: s32'AirMistFiner_Cancel_E'
+  ifNot: Mem(IsStylishMode)
+    registerMove: s32'MistFiner_Attack_C'
+    registerMove: s32'AirMistFiner_Attack_C'
+    registerMove: s32'MistFiner_Attack_B'
+    registerMove: s32'AirMistFiner_Attack_B'
+    registerMove: s32'MistFiner_Attack_A'
+    registerMove: s32'AirMistFiner_Attack_A'
+    registerMove: s32'MistFiner_Cancel_D'
+    registerMove: s32'AirMistFiner_Cancel_D'
+    registerMove: s32'Zweihander_Land_Add'
+    registerMove: s32'MistFiner_Cancel_E'
+    registerMove: s32'AirMistFiner_Cancel_E'
+  endIf: 
   registerMove: s32'Cancel_FDash'
   registerMove: s32'MistFiner_FDash'
   registerMove: s32'AirMistFiner_FDash'
   registerMove: s32'MistFiner_BDash'
   registerMove: s32'AirMistFiner_BDash'
-  registerMove: s32'Zweihander_Land'
-  registerMove: s32'Zweihander_Air'
-  registerMove: s32'ThrowCard_C'
-  registerMove: s32'ThrowCard_B'
-  registerMove: s32'ThrowCard_A'
-  registerMove: s32'Ensenga'
+  ifNot: Mem(IsStylishMode)
+    registerMove: s32'Zweihander_Land'
+    registerMove: s32'Zweihander_Air'
+    registerMove: s32'ThrowCard_C'
+    registerMove: s32'ThrowCard_B'
+    registerMove: s32'ThrowCard_A'
+    registerMove: s32'Ensenga'
+  endIf: 
   registerMove: s32'MistFiner_Stance'
-  registerMove: s32'MistFiner_Stance_C'
-  registerMove: s32'AirMistFiner_Stance_C'
-  registerMove: s32'MistFiner_Stance_B'
-  registerMove: s32'AirMistFiner_Stance_B'
-  registerMove: s32'MistFiner_Stance_A'
-  registerMove: s32'AirMistFiner_Stance_A'
+  ifNot: Mem(IsStylishMode)
+    registerMove: s32'MistFiner_Stance_C'
+    registerMove: s32'AirMistFiner_Stance_C'
+    registerMove: s32'MistFiner_Stance_B'
+    registerMove: s32'AirMistFiner_Stance_B'
+    registerMove: s32'MistFiner_Stance_A'
+    registerMove: s32'AirMistFiner_Stance_A'
+  endIf: 
   registerMove: s32'MistFiner_Stance_Force'
   registerMove: s32'WildAssault'
   registerMove: s32'FaultlessPressureLand'
   registerMove: s32'FaultlessPressureAir'
-  registerMove: s32'JHN_Ultimate2'
-  registerMove: s32'SoregaOrenonada'
+  ifNot: Mem(IsStylishMode)
+    registerMove: s32'JHN_Ultimate2'
+    registerMove: s32'SoregaOrenonada'
+  endIf: 
   registerMove: s32'FaultlessDefenceStand'
   registerMove: s32'FaultlessDefenceCrouch'
   registerMove: s32'FaultlessDefenceAir'
@@ -1558,80 +1566,80 @@ beginSubroutine: s32'RoundInit'
   setDamageSpriteEx: s32'vsLUC_DeepDive', s32'jhn053_04'
   linkPawn: s32''
   beginMeshSet: s32'nohead'
-  addToMeshSet: s32'Body'
-  addToMeshSet: s32'Weapon'
+    addToMeshSet: s32'Body'
+    addToMeshSet: s32'Weapon'
   endMeshSet: 
   beginMeshSet: s32'headonly'
-  addToMeshSet: s32'Head_Low'
+    addToMeshSet: s32'Head_Low'
   endMeshSet: 
   beginMeshSet: s32'CmnCutSceneDamage_Kakusei_POT'
-  addToMeshSet: s32'Body'
-  addToMeshSet: s32'Head_High'
-  addToMeshSet: s32'Weapon'
-  addToMeshSet: s32'Manpu'
+    addToMeshSet: s32'Body'
+    addToMeshSet: s32'Head_High'
+    addToMeshSet: s32'Weapon'
+    addToMeshSet: s32'Manpu'
   endMeshSet: 
   beginMeshSet: s32'CmnCutSceneDamage_Kakusei_FAU'
-  addToMeshSet: s32'Body'
-  addToMeshSet: s32'Head_High'
-  addToMeshSet: s32'Weapon'
-  addToMeshSet: s32'Manpu'
-  addToMeshSet: s32'Manpudetail'
-  addToMeshSet: s32'Fau500cs'
+    addToMeshSet: s32'Body'
+    addToMeshSet: s32'Head_High'
+    addToMeshSet: s32'Weapon'
+    addToMeshSet: s32'Manpu'
+    addToMeshSet: s32'Manpudetail'
+    addToMeshSet: s32'Fau500cs'
   endMeshSet: 
   beginMeshSet: s32'CmnCutSceneDamage_Kakusei_SLY'
-  addToMeshSet: s32'Body'
-  addToMeshSet: s32'Head_High'
+    addToMeshSet: s32'Body'
+    addToMeshSet: s32'Head_High'
   endMeshSet: 
   beginMeshSet: s32'500cs'
-  addToMeshSet: s32'Body'
-  addToMeshSet: s32'Head_High'
-  addToMeshSet: s32'Weapon'
-  addToMeshSet: s32'Manpu'
-  addToMeshSet: s32'Manpudetail'
-  addToMeshSet: s32'Cape_siwa'
-  addToMeshSet: s32'Coat_siwa'
-  addToMeshSet: s32'Sode_siwa'
-  addToMeshSet: s32'Pants_siwa'
-  addToMeshSet: s32'Pants_siwalight'
+    addToMeshSet: s32'Body'
+    addToMeshSet: s32'Head_High'
+    addToMeshSet: s32'Weapon'
+    addToMeshSet: s32'Manpu'
+    addToMeshSet: s32'Manpudetail'
+    addToMeshSet: s32'Cape_siwa'
+    addToMeshSet: s32'Coat_siwa'
+    addToMeshSet: s32'Sode_siwa'
+    addToMeshSet: s32'Pants_siwa'
+    addToMeshSet: s32'Pants_siwalight'
   endMeshSet: 
   beginMeshSet: s32'800cs'
-  addToMeshSet: s32'Body'
-  addToMeshSet: s32'Head_Low'
-  addToMeshSet: s32'Head_High'
-  addToMeshSet: s32'Weapon'
-  addToMeshSet: s32'Manpu'
-  addToMeshSet: s32'Manpudetail'
-  addToMeshSet: s32'Coin'
-  addToMeshSet: s32'Fau500cs'
+    addToMeshSet: s32'Body'
+    addToMeshSet: s32'Head_Low'
+    addToMeshSet: s32'Head_High'
+    addToMeshSet: s32'Weapon'
+    addToMeshSet: s32'Manpu'
+    addToMeshSet: s32'Manpudetail'
+    addToMeshSet: s32'Coin'
+    addToMeshSet: s32'Fau500cs'
   endMeshSet: 
   beginMeshSet: s32'MS_1'
-  addToMeshSet: s32'Body'
-  addToMeshSet: s32'Head_Low'
-  addToMeshSet: s32'Weapon'
-  addToMeshSet: s32'Manpu'
+    addToMeshSet: s32'Body'
+    addToMeshSet: s32'Head_Low'
+    addToMeshSet: s32'Weapon'
+    addToMeshSet: s32'Manpu'
   endMeshSet: 
   meshSetSpriteTable: s32'jhn040_04', 1
   meshSetSpriteTable: s32'jhn040_05', 1
   meshSetSpriteTable: s32'jhn041_04', 1
   meshSetSpriteTable: s32'jhn041_05', 1
   beginMeshSet: s32'MS_2'
-  addToMeshSet: s32'Body'
-  addToMeshSet: s32'Head_Low'
-  addToMeshSet: s32'Weapon'
-  addToMeshSet: s32'Cape_siwa'
-  addToMeshSet: s32'Coat_siwa'
-  addToMeshSet: s32'Pants_siwa'
-  addToMeshSet: s32'Pants_siwalight'
+    addToMeshSet: s32'Body'
+    addToMeshSet: s32'Head_Low'
+    addToMeshSet: s32'Weapon'
+    addToMeshSet: s32'Cape_siwa'
+    addToMeshSet: s32'Coat_siwa'
+    addToMeshSet: s32'Pants_siwa'
+    addToMeshSet: s32'Pants_siwalight'
   endMeshSet: 
   meshSetSpriteTable: s32'jhn025_00', 2
   meshSetSpriteTable: s32'jhn025_01', 2
   meshSetSpriteTable: s32'jhn025_02', 2
   beginMeshSet: s32'MS_3'
-  addToMeshSet: s32'Body'
-  addToMeshSet: s32'Head_Low'
-  addToMeshSet: s32'Weapon'
-  addToMeshSet: s32'Pants_siwa'
-  addToMeshSet: s32'Pants_siwalight'
+    addToMeshSet: s32'Body'
+    addToMeshSet: s32'Head_Low'
+    addToMeshSet: s32'Weapon'
+    addToMeshSet: s32'Pants_siwa'
+    addToMeshSet: s32'Pants_siwalight'
   endMeshSet: 
   meshSetSpriteTable: s32'jhn010_00', 3
   meshSetSpriteTable: s32'jhn010_01', 3
@@ -1698,11 +1706,11 @@ beginSubroutine: s32'RoundInit'
   meshSetSpriteTable: s32'jhn101_06', 3
   meshSetSpriteTable: s32'jhn101_07', 3
   beginMeshSet: s32'MS_4'
-  addToMeshSet: s32'Body'
-  addToMeshSet: s32'Head_Low'
-  addToMeshSet: s32'Weapon'
-  addToMeshSet: s32'Coat_siwa'
-  addToMeshSet: s32'Pants_siwa'
+    addToMeshSet: s32'Body'
+    addToMeshSet: s32'Head_Low'
+    addToMeshSet: s32'Weapon'
+    addToMeshSet: s32'Coat_siwa'
+    addToMeshSet: s32'Pants_siwa'
   endMeshSet: 
   meshSetSpriteTable: s32'jhn032_00', 4
   meshSetSpriteTable: s32'jhn032_01', 4
@@ -1781,6 +1789,7 @@ beginSubroutine: s32'RoundInit'
   setVoiceConditionChara: 2, s32'jhn'
   setVoiceConditionChara: 2, s32'sly'
   setVoiceConditionChara: 2, s32'ven'
+  setVoiceConditionChara: 2, s32'kao'
   statsSkillCheck: 0, s32'NmlAtk5A'
   statsSkillCheck: 1, s32'NmlAtk5B'
   statsSkillCheck: 2, s32'NmlAtk5CNear'
@@ -2524,8 +2533,8 @@ beginState: s32'CmnActFDash'
   checkCurrentStateEntryName: s32'Cancel_FDash'
   gotoLabelIf: s32'Cancel_FDash', Mem(Tmp)
   sprite: s32'jhn032_00', 3
-  physicsXImpulse: 0, 33000
-  physicsXImpulse: 0, 26400
+  physicsXImpulse: Val(33000)
+  physicsXImpulse: Val(26400)
   enableJump: 1
   enableSpecials: 1
   upon: (BEFORE_EXIT)
@@ -2561,7 +2570,7 @@ beginState: s32'CmnActFDash'
   beginLabel: s32'Cancel_FDash'
   sprite: s32'jhn032_00', 3
   callSubroutine: s32'cmnFDashCancel'
-  physicsXImpulse: 0, 33000
+  physicsXImpulse: Val(33000)
   setEventTrigger: (TIMER), 23
   upon: (TIMER)
     velocityXPercentEachFrame: 75
@@ -2632,7 +2641,7 @@ beginState: s32'CmnActBDash'
   gotoLabel: s32'loop'
   beginLabel: s32'landing'
   sprite: s32'jhn034_04', 3
-  physicsXImpulse: 0, -15000
+  physicsXImpulse: Val(-15000)
   velocityXPercentEachFrame: 80
   sprite: s32'jhn034_05', 3
   sprite: s32'jhn034_06', 2
@@ -2647,7 +2656,7 @@ beginState: s32'CmnActAirFDash'
     callSubroutine: s32'cmnAirFDash'
   endUpon: 
   sprite: s32'jhn035_00', 3
-  physicsXImpulse: 0, 27500
+  physicsXImpulse: Val(27500)
   velocityXRate: 25
   sprite: s32'jhn035_01', 3
   sprite: s32'jhn035_02', 3
@@ -4766,7 +4775,7 @@ beginState: s32'NmlAtk6B'
   exPointFReset: (PLAYER), 150000, 0
   createArgScale: 0, 800
   createParticleWithArg2: s32'bg_dash', (EX_POINT_F)
-  physicsXImpulse: 0, 72000
+  physicsXImpulse: Val(72000)
   cmnSfx: s32'SE_BTL_CMN_Dash_Start'
   sprite: s32'jhn211_02', 3
   velocityXPercentEachFrame: 85
@@ -5201,7 +5210,7 @@ beginState: s32'NmlAtk2D'
   addNamerakaMoveX: 70000
   cmnSfx: s32'SE_BTL_CMN_Dash_Start'
   sprite: s32'jhn233_02', 5
-  physicsXImpulse: 0, 80000
+  physicsXImpulse: Val(80000)
   velocityXPercentEachFrame: 75
   sprite: s32'jhn233_03', 5
   haltMomentum: 1
@@ -5241,6 +5250,19 @@ beginState: s32'NmlAtk2D'
   storeValue: Mem(CmnCharaActReg1), Val(0)
   storeValue: Mem(CmnCharaActReg2), Val(0)
   cmnSfx: s32'SE_BTL_CMN_Swing_Slash_Sharp_L'
+  if: Mem(IsStylishMode)
+    upon: (HIT_OR_GUARD_ANY_OBJECT)
+      clearRegisteredUponCode: (HIT_OR_GUARD_ANY_OBJECT)
+      beginStylishComboSlot: s32'StylishComboSlot0', s32'Ensenga'
+        callSubroutineWithArgs: s32'cmn_Stylish_Input', Val(2), Val(0), Val(0), Val(0)
+      endMove: 
+      if: Mem(BRendaChain)
+        beginStylishComboSlot: s32'StylishComboSlot0', s32'Ensenga'
+          callSubroutineWithArgs: s32'cmn_Stylish_Input', Val(1), Val(0), Val(0), Val(0)
+        endMove: 
+      endIf: 
+    endUpon: 
+  endIf: 
   sprite: s32'jhn233_09', 4
   callSubroutine: s32'cmn_AttackEnd'
   sprite: s32'jhn233_10', 4
@@ -5416,7 +5438,7 @@ beginState: s32'DustFinish'
     guardCommonSfxAppend: s32'SE_BTL_CMN_Impact_Katana_L'
   endUpon: 
   sprite: s32'jhn410_00', 2
-  physicsYImpulse: 0, 50000
+  physicsYImpulse: Val(50000)
   setGravity: 2000
   sprite: s32'jhn410_01', 2
   sprite: s32'jhn410_02', 3
@@ -5425,7 +5447,7 @@ beginState: s32'DustFinish'
   sprite: s32'jhn413_01', 2
   sprite: s32'jhn413_02', 1
   hit: 
-  physicsYImpulse: 0, 0
+  physicsYImpulse: Val(0)
   setGravity: 3000
   attackVoiceLine: 2, -1
   characterSfx: s32'SE_BTL_JHN_02'
@@ -5537,6 +5559,26 @@ beginState: s32'NmlAtk2E'
   cmnSfx: s32'SE_BTL_CMN_Swing_Grap_Sharp_L'
   spriteSlowParam: 1, 2, 6, 700, 60, 1000
   spriteSlowParamFinishStop: 1, 2, 6, 700, 200, 1000
+  if: Mem(IsStylishMode)
+    upon: (HIT_OR_GUARD_ANY_OBJECT)
+      clearRegisteredUponCode: (HIT_OR_GUARD_ANY_OBJECT)
+      if: Mem(ARendaChain)
+        beginStylishComboSlot: s32'StylishComboSlot0', s32'MistFiner_Stance_C'
+          callSubroutineWithArgs: s32'cmn_Stylish_Input', Val(0), Val(0), Val(0), Val(0)
+        endMove: 
+      endIf: 
+      else: 
+        beginStylishComboSlot: s32'StylishComboSlot0', s32'ThrowCard_A'
+          callSubroutineWithArgs: s32'cmn_Stylish_Input', Val(3), Val(0), Val(0), Val(0)
+        endMove: 
+        beginStylishComboSlot: s32'StylishComboSlot1', s32'Ensenga'
+          addMoveFlag: (ENEMY_GUARD)
+          callSubroutineWithArgs: s32'cmn_Stylish_Input', Val(3), Val(0), Val(0), Val(0)
+          moveEnemyXNear: 350000
+        endMove: 
+      endElse: 
+    endUpon: 
+  endIf: 
   sprite: s32'jhn234_06', 3
   callSubroutine: s32'cmn_AttackEnd'
   sprite: s32'jhn234_07', 3
@@ -5998,6 +6040,17 @@ beginState: s32'NmlAtkAir5E'
     storeValue: Mem(CmnCharaActReg0), Val(-300000)
     storeValue: Mem(CmnCharaActReg1), Val(0)
     storeValue: Mem(CmnCharaActReg2), Val(0)
+    if: Mem(IsStylishMode)
+      upon: (HIT_OR_GUARD_ANY_OBJECT)
+        clearRegisteredUponCode: (HIT_OR_GUARD_ANY_OBJECT)
+        upon: (PLAYER_RECEIVE_ATTACK_LAND)
+          clearRegisteredUponCode: (PLAYER_RECEIVE_ATTACK_LAND)
+          beginStylishComboSlot: s32'StylishComboSlot0', s32'NmlAtkAir5E'
+            callSubroutineWithArgs: s32'cmn_Stylish_Input', Val(0), Val(0), Val(0), Val(0)
+          endMove: 
+        endUpon: 
+      endUpon: 
+    endIf: 
   endUpon: 
   sprite: s32'jhn254_00', 1
   displayMesh: s32'Pants_siwa', 1
@@ -6297,32 +6350,32 @@ beginState: s32'AirThrowExe'
 endState: 
 
 beginSubroutine: s32'mistfiner_inputcheck'
-  checkCurrentStateEntryName: s32'MistFiner_Stance_A'
+  checkStateEntryNameCopyFrom: s32'MistFiner_Stance_A'
   if: Mem(Tmp)
     storeValue: Mem(PlayerVal0), Val(1)
     missionName: s32'MistFiner_Stance_A'
   endIf: 
-  checkCurrentStateEntryName: s32'MistFiner_Stance_B'
+  checkStateEntryNameCopyFrom: s32'MistFiner_Stance_B'
   if: Mem(Tmp)
     storeValue: Mem(PlayerVal0), Val(2)
     missionName: s32'MistFiner_Stance_B'
   endIf: 
-  checkCurrentStateEntryName: s32'MistFiner_Stance_C'
+  checkStateEntryNameCopyFrom: s32'MistFiner_Stance_C'
   if: Mem(Tmp)
     storeValue: Mem(PlayerVal0), Val(3)
     missionName: s32'MistFiner_Stance_C'
   endIf: 
-  checkCurrentStateEntryName: s32'AirMistFiner_Stance_A'
+  checkStateEntryNameCopyFrom: s32'AirMistFiner_Stance_A'
   if: Mem(Tmp)
     storeValue: Mem(PlayerVal0), Val(11)
     attackMissionDrawName: s32'AirMistFiner_Stance_A'
   endIf: 
-  checkCurrentStateEntryName: s32'AirMistFiner_Stance_B'
+  checkStateEntryNameCopyFrom: s32'AirMistFiner_Stance_B'
   if: Mem(Tmp)
     storeValue: Mem(PlayerVal0), Val(12)
     attackMissionDrawName: s32'AirMistFiner_Stance_B'
   endIf: 
-  checkCurrentStateEntryName: s32'AirMistFiner_Stance_C'
+  checkStateEntryNameCopyFrom: s32'AirMistFiner_Stance_C'
   if: Mem(Tmp)
     storeValue: Mem(PlayerVal0), Val(13)
     attackMissionDrawName: s32'AirMistFiner_Stance_C'
@@ -6380,7 +6433,7 @@ beginSubroutine: s32'mistfiner_flexchain'
     whiffCancelOptionBufferTime: s32'AirMistFiner_FDash', 3
     whiffCancelOptionBufferTime: s32'AirMistFiner_BDash', 3
   endIf: 
-  checkCurrentStateEntryName: s32'MistFiner_Stance_Force'
+  checkStateEntryNameCopyFrom: s32'MistFiner_Stance_Force'
   if: Mem(Tmp)
     removeWhiffCancelOption: s32'MistFiner_Cancel_D'
     removeWhiffCancelOption: s32'MistFiner_Cancel_E'
@@ -6409,36 +6462,126 @@ beginSubroutine: s32'mistfiner_flexchain'
     endIf: 
     ifOperation: (IS_EQUAL), Mem(PlayerVal0), Val(1)
       checkInput: (INPUT_HOLD_P)
+      if: Mem(IsStylishMode)
+        checkInput: (INPUT_HOLD_H)
+        if: Mem(ARendaChain)
+          storeValue: Mem(Tmp), Val(0)
+        endIf: 
+        if: Mem(BRendaChain)
+          storeValue: Mem(Tmp), Val(0)
+        endIf: 
+        if: Mem(CRendaChain)
+          storeValue: Mem(Tmp), Val(0)
+        endIf: 
+        if: Mem(ERendaChain)
+          storeValue: Mem(Tmp), Val(0)
+        endIf: 
+      endIf: 
       ifNot: Mem(Tmp)
         addWhiffCancelOption: s32'MistFiner_Attack_A'
       endIf: 
     endIf: 
     ifOperation: (IS_EQUAL), Mem(PlayerVal0), Val(2)
       checkInput: (INPUT_HOLD_K)
+      if: Mem(IsStylishMode)
+        checkInput: (INPUT_HOLD_H)
+        if: Mem(ARendaChain)
+          storeValue: Mem(Tmp), Val(0)
+        endIf: 
+        if: Mem(BRendaChain)
+          storeValue: Mem(Tmp), Val(0)
+        endIf: 
+        if: Mem(CRendaChain)
+          storeValue: Mem(Tmp), Val(0)
+        endIf: 
+        if: Mem(ERendaChain)
+          storeValue: Mem(Tmp), Val(0)
+        endIf: 
+      endIf: 
       ifNot: Mem(Tmp)
         addWhiffCancelOption: s32'MistFiner_Attack_B'
       endIf: 
     endIf: 
     ifOperation: (IS_EQUAL), Mem(PlayerVal0), Val(3)
       checkInput: (INPUT_HOLD_S)
+      if: Mem(IsStylishMode)
+        checkInput: (INPUT_HOLD_H)
+        if: Mem(ARendaChain)
+          storeValue: Mem(Tmp), Val(0)
+        endIf: 
+        if: Mem(BRendaChain)
+          storeValue: Mem(Tmp), Val(0)
+        endIf: 
+        if: Mem(CRendaChain)
+          storeValue: Mem(Tmp), Val(0)
+        endIf: 
+        if: Mem(ERendaChain)
+          storeValue: Mem(Tmp), Val(0)
+        endIf: 
+      endIf: 
       ifNot: Mem(Tmp)
         addWhiffCancelOption: s32'MistFiner_Attack_C'
       endIf: 
     endIf: 
     ifOperation: (IS_EQUAL), Mem(PlayerVal0), Val(11)
       checkInput: (INPUT_HOLD_P)
+      if: Mem(IsStylishMode)
+        checkInput: (INPUT_HOLD_H)
+        if: Mem(ARendaChain)
+          storeValue: Mem(Tmp), Val(0)
+        endIf: 
+        if: Mem(BRendaChain)
+          storeValue: Mem(Tmp), Val(0)
+        endIf: 
+        if: Mem(CRendaChain)
+          storeValue: Mem(Tmp), Val(0)
+        endIf: 
+        if: Mem(ERendaChain)
+          storeValue: Mem(Tmp), Val(0)
+        endIf: 
+      endIf: 
       ifNot: Mem(Tmp)
         addWhiffCancelOption: s32'AirMistFiner_Attack_A'
       endIf: 
     endIf: 
     ifOperation: (IS_EQUAL), Mem(PlayerVal0), Val(12)
       checkInput: (INPUT_HOLD_K)
+      if: Mem(IsStylishMode)
+        checkInput: (INPUT_HOLD_H)
+        if: Mem(ARendaChain)
+          storeValue: Mem(Tmp), Val(0)
+        endIf: 
+        if: Mem(BRendaChain)
+          storeValue: Mem(Tmp), Val(0)
+        endIf: 
+        if: Mem(CRendaChain)
+          storeValue: Mem(Tmp), Val(0)
+        endIf: 
+        if: Mem(ERendaChain)
+          storeValue: Mem(Tmp), Val(0)
+        endIf: 
+      endIf: 
       ifNot: Mem(Tmp)
         addWhiffCancelOption: s32'AirMistFiner_Attack_B'
       endIf: 
     endIf: 
     ifOperation: (IS_EQUAL), Mem(PlayerVal0), Val(13)
       checkInput: (INPUT_HOLD_S)
+      if: Mem(IsStylishMode)
+        checkInput: (INPUT_HOLD_H)
+        if: Mem(ARendaChain)
+          storeValue: Mem(Tmp), Val(0)
+        endIf: 
+        if: Mem(BRendaChain)
+          storeValue: Mem(Tmp), Val(0)
+        endIf: 
+        if: Mem(CRendaChain)
+          storeValue: Mem(Tmp), Val(0)
+        endIf: 
+        if: Mem(ERendaChain)
+          storeValue: Mem(Tmp), Val(0)
+        endIf: 
+      endIf: 
       ifNot: Mem(Tmp)
         addWhiffCancelOption: s32'AirMistFiner_Attack_C'
       endIf: 
@@ -6616,7 +6759,7 @@ beginState: s32'MistFiner_Attack_A'
   displayMesh: s32'Weapon_bakesmart', 1
   displayMesh: s32'Pants_siwa', 1
   callSubroutineWithArgs: s32'cmnAddTensionGG', Val(1), Val(0), Val(0), Val(0)
-  createObjectArgs: Val(0), Val(0)
+  sendValuesToObject: 0, 0, 0, 0
   createObjectWithArg: s32'JHN_mist_slash', (PLAYER)
   sprite: s32'jhn401_01', 2
   sprite: s32'jhn401_02', 1
@@ -6674,7 +6817,7 @@ beginState: s32'MistFiner_Attack_B'
   displayMesh: s32'Weapon_bakesmart', 1
   displayMesh: s32'Pants_siwa', 1
   callSubroutineWithArgs: s32'cmnAddTensionGG', Val(1), Val(0), Val(0), Val(0)
-  createObjectArgs: Val(1), Val(0)
+  sendValuesToObject: 0, 1, 0, 0
   createObjectWithArg: s32'JHN_mist_slash', (PLAYER)
   sprite: s32'jhn402_01', 2
   sprite: s32'jhn402_02', 1
@@ -6732,7 +6875,7 @@ beginState: s32'MistFiner_Attack_C'
   displayMesh: s32'Weapon_bakesmart', 1
   displayMesh: s32'Pants_siwa', 1
   callSubroutineWithArgs: s32'cmnAddTensionGG', Val(1), Val(0), Val(0), Val(0)
-  createObjectArgs: Val(2), Val(0)
+  sendValuesToObject: 0, 2, 0, 0
   createObjectWithArg: s32'JHN_mist_slash', (PLAYER)
   sprite: s32'jhn403_01', 2
   sprite: s32'jhn403_02', 1
@@ -6760,11 +6903,11 @@ beginState: s32'MistFiner_Cancel'
   upon: (IMMEDIATE)
     recoveryState: 
     attackIgnoreCaution: 1
-    checkCurrentStateEntryName: s32'MistFiner_Cancel_D'
+    checkStateEntryNameCopyFrom: s32'MistFiner_Cancel_D'
     if: Mem(Tmp)
       attackMissionDrawName: s32'MistFiner_Cancel_D'
     endIf: 
-    checkCurrentStateEntryName: s32'MistFiner_Cancel_E'
+    checkStateEntryNameCopyFrom: s32'MistFiner_Cancel_E'
     if: Mem(Tmp)
       attackMissionDrawName: s32'MistFiner_Cancel_E'
     endIf: 
@@ -6789,7 +6932,7 @@ beginState: s32'MistFiner_FWalk'
   endUpon: 
   sprite: s32'jhn405_00', 3
   displayMesh: s32'Pants_siwa', 1
-  physicsXImpulse: 0, 3500
+  physicsXImpulse: Val(3500)
   sprite: s32'jhn405_01', 3
   endLabel: 
   beginLabel: s32'loop'
@@ -6823,7 +6966,7 @@ beginState: s32'MistFiner_BWalk'
   endUpon: 
   sprite: s32'jhn406_00', 3
   displayMesh: s32'Pants_siwa', 1
-  physicsXImpulse: 0, -3500
+  physicsXImpulse: Val(-3500)
   sprite: s32'jhn406_00', 3
   endLabel: 
   beginLabel: s32'loop'
@@ -6859,11 +7002,11 @@ beginState: s32'MistFiner_FDash'
   sprite: s32'jhn400_04', 4
   displayModel: 0
   createObject: s32'MistFiner_Dash_Zanzo_End', (PLAYER)
-  physicsXImpulse: 0, 80000
+  physicsXImpulse: Val(80000)
   sprite: s32'jhn404_00', 3
   displayModel: 1
   enableWhiffCancel: 1
-  physicsXImpulse: 0, 0
+  physicsXImpulse: Val(0)
   setInertia: 12000
   callSubroutineWithArgs: s32'cmn_motionblur_ex', Val(8), Val(7), Val(0), Val(0)
   voiceLine: s16'vxxx203'
@@ -6892,11 +7035,11 @@ beginState: s32'MistFiner_BDash'
   sprite: s32'jhn400_04', 4
   displayModel: 0
   createObject: s32'MistFiner_Dash_Zanzo_End', (PLAYER)
-  physicsXImpulse: 0, -80000
+  physicsXImpulse: Val(-80000)
   sprite: s32'jhn404_00', 3
   displayModel: 1
   enableWhiffCancel: 1
-  physicsXImpulse: 0, 0
+  physicsXImpulse: Val(0)
   setInertia: -8000
   callSubroutineWithArgs: s32'cmn_motionblur_ex', Val(8), Val(7), Val(0), Val(0)
   voiceLine: s16'vxxx203'
@@ -6921,11 +7064,27 @@ beginState: s32'AirMistFiner_Stance'
   endUpon: 
   sprite: s32'jhn410_00', 2
   callSubroutineWithArgs: s32'cmnAddTensionGG', Val(8), Val(0), Val(0), Val(0)
-  velocityYPercent: 60
-  velocityXPercent: 60
-  velocityYPercentEachFrame: 95
-  velocityXPercentEachFrame: 95
-  setGravity: 100
+  ifNot: Mem(IsStylishMode)
+    velocityYPercent: 60
+    velocityXPercent: 60
+    velocityYPercentEachFrame: 95
+    velocityXPercentEachFrame: 95
+    setGravity: 100
+  endIf: 
+  else: 
+    checkLastStateName: s32'AirMistFiner_Stance'
+    if: Mem(Tmp)
+      velocityYPercentEachFrame: 95
+      velocityXPercentEachFrame: 95
+    endIf: 
+    else: 
+      velocityYPercent: 60
+      velocityXPercent: 60
+      velocityYPercentEachFrame: 95
+      velocityXPercentEachFrame: 95
+      setGravity: 100
+    endElse: 
+  endElse: 
   sprite: s32'jhn410_01', 2
   sprite: s32'jhn410_02', 3
   sprite: s32'jhn410_03', 8
@@ -6995,7 +7154,7 @@ beginState: s32'AirMistFiner_Attack_A'
   displayMesh: s32'Weapon_bakesmart', 1
   callSubroutineWithArgs: s32'cmnAddTensionGG', Val(1), Val(0), Val(0), Val(0)
   setGravity: 500
-  createObjectArgs: Val(3), Val(0)
+  sendValuesToObject: 0, 3, 0, 0
   createObjectWithArg: s32'JHN_mist_slash', (PLAYER)
   sprite: s32'jhn411_01', 2
   sprite: s32'jhn411_02', 1
@@ -7081,7 +7240,7 @@ beginState: s32'AirMistFiner_Attack_B'
   displayMesh: s32'Weapon_bakesmart', 1
   callSubroutineWithArgs: s32'cmnAddTensionGG', Val(1), Val(0), Val(0), Val(0)
   setGravity: 500
-  createObjectArgs: Val(4), Val(0)
+  sendValuesToObject: 0, 4, 0, 0
   createObjectWithArg: s32'JHN_mist_slash', (PLAYER)
   sprite: s32'jhn412_01', 2
   sprite: s32'jhn412_02', 1
@@ -7169,7 +7328,7 @@ beginState: s32'AirMistFiner_Attack_C'
   displayMesh: s32'Weapon_bakesmart', 1
   callSubroutineWithArgs: s32'cmnAddTensionGG', Val(1), Val(0), Val(0), Val(0)
   setGravity: 500
-  createObjectArgs: Val(5), Val(0)
+  sendValuesToObject: 0, 5, 0, 0
   createObjectWithArg: s32'JHN_mist_slash', (PLAYER)
   sprite: s32'jhn413_01', 2
   sprite: s32'jhn413_02', 1
@@ -7221,11 +7380,11 @@ beginState: s32'AirMistFiner_Cancel'
   upon: (IMMEDIATE)
     recoveryState: 
     attackIgnoreCaution: 1
-    checkCurrentStateEntryName: s32'AirMistFiner_Cancel_D'
+    checkStateEntryNameCopyFrom: s32'AirMistFiner_Cancel_D'
     if: Mem(Tmp)
       attackMissionDrawName: s32'AirMistFiner_Cancel_D'
     endIf: 
-    checkCurrentStateEntryName: s32'AirMistFiner_Cancel_E'
+    checkStateEntryNameCopyFrom: s32'AirMistFiner_Cancel_E'
     if: Mem(Tmp)
       attackMissionDrawName: s32'AirMistFiner_Cancel_E'
     endIf: 
@@ -7249,7 +7408,7 @@ beginState: s32'AirMistFiner_FDash'
   endUpon: 
   sprite: s32'jhn410_03', 2
   callSubroutineWithArgs: s32'cmnAddTensionGG', Val(5), Val(0), Val(0), Val(0)
-  physicsYImpulse: 0, 0
+  physicsYImpulse: Val(0)
   setGravity: 0
   sprite: s32'jhn410_03', 4
   createObject: s32'AirMistFiner_Dash_Zanzo_Start', (PLAYER)
@@ -7257,11 +7416,11 @@ beginState: s32'AirMistFiner_FDash'
   sprite: s32'jhn410_03', 4
   displayModel: 0
   createObject: s32'AirMistFiner_Dash_Zanzo_End', (PLAYER)
-  physicsXImpulse: 0, 80000
+  physicsXImpulse: Val(80000)
   sprite: s32'jhn414_00', 3
   displayModel: 1
   enableWhiffCancel: 1
-  physicsXImpulse: 0, 0
+  physicsXImpulse: Val(0)
   setGravity: 1500
   addInertia: 8000
   callSubroutineWithArgs: s32'cmn_motionblur_ex', Val(8), Val(7), Val(0), Val(0)
@@ -7286,7 +7445,7 @@ beginState: s32'AirMistFiner_BDash'
   endUpon: 
   sprite: s32'jhn410_03', 2
   callSubroutineWithArgs: s32'cmnAddTensionGG', Val(5), Val(0), Val(0), Val(0)
-  physicsYImpulse: 0, 0
+  physicsYImpulse: Val(0)
   setGravity: 0
   sprite: s32'jhn410_03', 4
   createObject: s32'AirMistFiner_Dash_Zanzo_Start', (PLAYER)
@@ -7294,11 +7453,11 @@ beginState: s32'AirMistFiner_BDash'
   sprite: s32'jhn410_03', 4
   displayModel: 0
   createObject: s32'AirMistFiner_Dash_Zanzo_End', (PLAYER)
-  physicsXImpulse: 0, -80000
+  physicsXImpulse: Val(-80000)
   sprite: s32'jhn414_00', 3
   displayModel: 1
   enableWhiffCancel: 1
-  physicsXImpulse: 0, 0
+  physicsXImpulse: Val(0)
   setGravity: 1500
   addInertia: -4000
   callSubroutineWithArgs: s32'cmn_motionblur_ex', Val(8), Val(7), Val(0), Val(0)
@@ -7329,7 +7488,7 @@ beginState: s32'ThrowCard_A'
   sendSignalToAction: s32'ThrowCard_obj', (SIGNAL7)
   sendSignalToAction: s32'ThrowCard_zwei_obj', (SIGNAL7)
   exPointFReset: (PLAYER), 230000, 425000
-  createObjectArgs: Val(0), Val(0)
+  sendValuesToObject: 0, 0, 0, 0
   createObjectWithArg: s32'ThrowCard_obj', (EX_POINT_F)
   sprite: s32'jhn420_05', 2
   sprite: s32'jhn420_06', 6
@@ -7359,7 +7518,7 @@ beginState: s32'ThrowCard_B'
   sendSignalToAction: s32'ThrowCard_obj', (SIGNAL7)
   sendSignalToAction: s32'ThrowCard_zwei_obj', (SIGNAL7)
   exPointFReset: (PLAYER), 210000, 420000
-  createObjectArgs: Val(1), Val(0)
+  sendValuesToObject: 0, 1, 0, 0
   createObjectWithArg: s32'ThrowCard_obj', (EX_POINT_F)
   sprite: s32'jhn420_05', 2
   sprite: s32'jhn420_06', 6
@@ -7389,7 +7548,7 @@ beginState: s32'ThrowCard_C'
   sendSignalToAction: s32'ThrowCard_obj', (SIGNAL7)
   sendSignalToAction: s32'ThrowCard_zwei_obj', (SIGNAL7)
   exPointFReset: (PLAYER), 180000, 450000
-  createObjectArgs: Val(1), Val(1)
+  sendValuesToObject: 0, 1, 0, 1
   createObjectWithArg: s32'ThrowCard_obj', (EX_POINT_F)
   sprite: s32'jhn420_05', 2
   sprite: s32'jhn420_06', 6
@@ -7423,16 +7582,16 @@ beginState: s32'Zweihander_Land'
   exPointFReset: (PLAYER), 90000, 0
   createArgScale: 0, 800
   createParticleWithArg2: s32'bg_jump', (EX_POINT_F)
-  physicsYImpulse: 0, 28000
-  physicsXImpulse: 0, 30000
-  setGravity: 1300
+  physicsYImpulse: Val(32500)
+  physicsXImpulse: Val(26000)
+  setGravity: 2700
   sprite: s32'jhn423_03', 3
   sprite: s32'jhn423_04', 3
-  setGravity: 3500
-  sprite: s32'jhn423_05', 3
+  setGravity: 2400
+  sprite: s32'jhn423_05', 4
   voiceLine: s16'vxxx205'
-  sprite: s32'jhn423_06', 3
-  sprite: s32'jhn423_07', 3
+  sprite: s32'jhn423_06', 4
+  sprite: s32'jhn423_07', 4
   sprite: s32'jhn423_08', 3
   enableWhiffCancel: 1
   sprite: s32'jhn423_09', 2
@@ -7446,11 +7605,13 @@ beginState: s32'Zweihander_Land'
   recoveryState: 
   enableWhiffCancel: 0
   shoesSfx: 0, (PLAYER)
+  addNamerakaMoveX: 35000
   sprite: s32'jhn423_11', 2
+  addNamerakaMoveX: 30000
   sprite: s32'jhn423_12', 3
-  sprite: s32'jhn423_13', 4
   callSubroutine: s32'cmnNandemoCancel'
   haltMomentum: 1
+  sprite: s32'jhn423_13', 4
   sprite: s32'jhn423_14', 3
 endState: 
 
@@ -7460,7 +7621,6 @@ beginState: s32'Zweihander_Land_Add'
     damage: Val(32)
     atkAngle: -80
     pushbackX: 80
-    hitSoftKnockdown: 0
     storeValue: Mem(CmnCharaReg11), Val(1)
     storeValue: Mem(CmnCharaReg12), Val(0)
     storeValue: Mem(CmnCharaReg13), Val(1)
@@ -7470,7 +7630,7 @@ beginState: s32'Zweihander_Land_Add'
     airHitEffect: (TAILSPIN_B)
     hitAirPushbackX: Val(7000)
     hitAirPushbackY: Val(-40000)
-    rollDuration: 1
+    rollDuration: 5
     rollCount: 1
     upon: (HIT_OR_GUARD)
       clearRegisteredUponCode: (HIT_OR_GUARD)
@@ -7481,6 +7641,16 @@ beginState: s32'Zweihander_Land_Add'
     landingAutoSpeedReset: 0
     upon: (TOUCH_GROUND)
       gotoLabelRequests: s32'landing'
+    endUpon: 
+    upon: (HIT)
+      clearRegisteredUponCode: (HIT)
+      checkMoveFlag: (ENEMY_IN_HITSTUN)
+      if: Mem(Tmp)
+        callSubroutineWithArgs: s32'cmn_HajikareCheck', Val(1), Val(0), Val(0), Val(0)
+        ifNot: Mem(ReturnValue)
+          sendSignalToAction: s32'ThrowCard_zwei_obj', (SIGNAL8)
+        endIf: 
+      endIf: 
     endUpon: 
     wallBlowoffType: (BLOWOFF_DOWN)
     storeValue: Mem(CmnCharaActReg0), Val(-250000)
@@ -7497,7 +7667,7 @@ beginState: s32'Zweihander_Land_Add'
   sendSignalToAction: s32'ThrowCard_obj', (SIGNAL7)
   sendSignalToAction: s32'ThrowCard_zwei_obj', (SIGNAL7)
   exPointFReset: (PLAYER), 180000, 180000
-  createObjectArgs: Val(3), Val(0)
+  sendValuesToObject: 0, 3, 0, 0
   createObjectWithArg: s32'ThrowCard_zwei_obj', (EX_POINT_F)
   voiceLine: s16'vxxx204'
   sprite: s32'jhn424_02', 2
@@ -7582,7 +7752,7 @@ beginState: s32'Zweihander_Air'
   sendSignalToAction: s32'ThrowCard_obj', (SIGNAL7)
   sendSignalToAction: s32'ThrowCard_zwei_obj', (SIGNAL7)
   exPointFReset: (PLAYER), 120000, 150000
-  createObjectArgs: Val(4), Val(0)
+  sendValuesToObject: 0, 4, 0, 0
   createObjectWithArg: s32'ThrowCard_zwei_obj', (EX_POINT_F)
   setGravity: 2000
   voiceLine: s16'vxxx204'
@@ -7660,8 +7830,8 @@ beginState: s32'Ensenga'
   exPointFReset: (PLAYER), 90000, 0
   createParticleWithArg2: s32'bg_jump', (EX_POINT_F)
   addPositionY: 0, 20000
-  physicsXImpulse: 0, 25000
-  physicsYImpulse: 0, 40000
+  physicsXImpulse: Val(25000)
+  physicsYImpulse: Val(40000)
   velocityXPercentEachFrame: 83
   characterSfx: s32'SE_BTL_JHN_07_1'
   sprite: s32'jhn426_02', 4
@@ -7713,7 +7883,7 @@ beginState: s32'Ensenga'
   sprite: s32'keep', 60
   beginLabel: s32'landing'
   sprite: s32'jhn426_08', 2
-  physicsXImpulse: 0, 6800
+  physicsXImpulse: Val(6800)
   velocityXPercentEachFrame: 70
   sprite: s32'jhn426_09', 2
   sprite: s32'jhn426_10', 3
@@ -8040,7 +8210,7 @@ beginState: s32'SoregaOrenonada_exe'
       ifOperation: (IS_EQUAL), Mem(OnIdlingTime), Val(148)
         runOnObject: (LOCKED)
           ignoreSuperFreeze: 1
-          physicsYImpulse: 0, -270000
+          physicsYImpulse: Val(-270000)
         endRunOnObject: 
       endIf: 
       ifOperation: (IS_EQUAL), Mem(OnIdlingTime), Val(153)
@@ -8341,7 +8511,7 @@ beginState: s32'JHN_Ultimate2_exe'
   sprite: s32'jhn511_03', 5
   sprite: s32'jhn511_04', 2
   sprite: s32'jhn511_05', 1
-  physicsXImpulse: 0, 100000
+  physicsXImpulse: Val(100000)
   velocityXPercentEachFrame: 80
   sprite: s32'jhn511_06', 3
   createObject: s32'Kakusei_card_dash', (PLAYER)
@@ -8357,7 +8527,7 @@ beginState: s32'JHN_Ultimate2_exe'
   ignoreZLine: 1
   storeValueFromObject: (SELF), Mem(PosXRaw), (LOCKED), Mem(PosXRaw)
   addPositionX: 0, -500000
-  physicsXImpulse: 0, 50000
+  physicsXImpulse: Val(50000)
   velocityXPercentEachFrame: 70
   createObject: s32'Cam_JHN_Ultimate2_Chase_far', (PLAYER)
   sprite: s32'jhn511_10', 2
@@ -8399,7 +8569,7 @@ beginState: s32'JHN_Ultimate2_exe'
   ignoreZLine: 1
   storeValueFromObject: (SELF), Mem(PosXRaw), (LOCKED), Mem(PosXRaw)
   addPositionX: 0, -500000
-  physicsXImpulse: 0, 50000
+  physicsXImpulse: Val(50000)
   velocityXPercentEachFrame: 70
   createObject: s32'Cam_JHN_Ultimate2_Chase_near', (PLAYER)
   sprite: s32'jhn511_10', 2
@@ -9278,7 +9448,7 @@ beginState: s32'CounterBlitz'
   sprite: s32'jhn300_13', 2
   sprite: s32'jhn211_00', 3
   callSubroutineWithArgs: s32'cmn_CounterBlitzFunc', Val(2), Val(0), Val(0), Val(0)
-  physicsXImpulse: 0, 120000
+  physicsXImpulse: Val(120000)
   velocityXPercentEachFrame: 75
   displayMesh: s32'Pants_siwa', 1
   sprite: s32'jhn211_01', 3
@@ -9340,8 +9510,8 @@ beginState: s32'CounterBlitz'
   exPointFReset: (PLAYER), 90000, 0
   createParticleWithArg2: s32'bg_jump', (EX_POINT_F)
   addPositionY: 0, 20000
-  physicsXImpulse: 0, 25000
-  physicsYImpulse: 0, 40000
+  physicsXImpulse: Val(25000)
+  physicsYImpulse: Val(40000)
   velocityXPercentEachFrame: 80
   inertiaPercent: 40
   characterSfx: s32'SE_BTL_JHN_07_1'
@@ -9398,7 +9568,7 @@ beginState: s32'CounterBlitz'
   callSubroutine: s32'cmn_NoBlend'
   setAngleY: 10000
   hit: 
-  createObjectArgs: Val(1), Val(0)
+  sendValuesToObject: 0, 1, 0, 0
   createObjectWithArg: s32'204bake', (PLAYER)
   upon: (NO_STOP_IDLING)
     modifyVar: (ADD), Mem(ActReg0), Val(1)
@@ -9748,7 +9918,7 @@ beginState: s32'3on3_r'
   sprite: s32'jhn402_00', 2
   displayMesh: s32'Weapon_bakesmart', 1
   displayMesh: s32'Pants_siwa', 1
-  createObjectArgs: Val(1), Val(0)
+  sendValuesToObject: 0, 1, 0, 0
   createObjectWithArg: s32'JHN_mist_slash', (PLAYER)
   sprite: s32'jhn402_01', 2
   sprite: s32'jhn402_02', 1
@@ -9857,7 +10027,7 @@ beginState: s32'3on3_r'
   sprite: s32'jhn403_00', 2
   displayMesh: s32'Weapon_bakesmart', 1
   displayMesh: s32'Pants_siwa', 1
-  createObjectArgs: Val(2), Val(0)
+  sendValuesToObject: 0, 2, 0, 0
   createObjectWithArg: s32'JHN_mist_slash', (PLAYER)
   sprite: s32'jhn403_01', 2
   sprite: s32'jhn403_02', 1
@@ -9898,7 +10068,7 @@ beginState: s32'3on3_r'
   exPointFReset: (PLAYER), 150000, 0
   createArgScale: 0, 800
   createParticleWithArg2: s32'bg_dash', (EX_POINT_F)
-  physicsXImpulse: 0, 72000
+  physicsXImpulse: Val(72000)
   cmnSfx: s32'SE_BTL_CMN_Dash_Start'
   sprite: s32'jhn211_02', 3
   velocityXPercentEachFrame: 85
@@ -9945,8 +10115,8 @@ beginState: s32'3on3_r'
   createParticleWithArg2: s32'bg_jump', (EX_POINT_F)
   characterSfx: s32'SE_BTL_JHN_07_1'
   addPositionY: 0, 20000
-  physicsXImpulse: 0, 25000
-  physicsYImpulse: 0, 40000
+  physicsXImpulse: Val(25000)
+  physicsYImpulse: Val(40000)
   velocityXPercentEachFrame: 83
   inertiaPercent: 40
   landingAutoAction: 0
@@ -9987,7 +10157,7 @@ beginState: s32'3on3_r'
   endLabel: 
   beginLabel: s32'3_landing'
   sprite: s32'jhn426_08', 2
-  physicsXImpulse: 0, 6800
+  physicsXImpulse: Val(6800)
   velocityXPercentEachFrame: 70
   sprite: s32'jhn426_09', 2
   sprite: s32'jhn426_10', 3
